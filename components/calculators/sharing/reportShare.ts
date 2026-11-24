@@ -46,15 +46,18 @@ export function recordReportShare(
         localStorage.getItem(STORAGE_KEY) || "[]"
     );
 
-    const {
-        customerName: _customerName,
-        mobile: _mobile,
-        email: _email,
-        ...shareRecord
-    } = record;
+    // Exclude customer contact details from browser storage.
+    const shareRecord = {
+        calculatorType: record.calculatorType,
+        reportTitle: record.reportTitle,
+        investment: record.investment,
+        years: record.years,
+        annualReturn: record.annualReturn,
+        estimatedReturns: record.estimatedReturns,
+        maturityValue: record.maturityValue,
+        action: record.action,
+    };
 
-    // Do not persist contact details in browser history.
-    // They are used only in the current sharing flow.
     const newRecord: ReportShareRecord = {
         ...shareRecord,
         id: crypto.randomUUID(),

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 const navigation = [
     { href: "/", label: "Home" },
@@ -21,7 +22,7 @@ export default function Header() {
         <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur shadow-sm">
             <div className="mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
                 <Link href="/" className="flex min-w-0 items-center gap-3" onClick={closeMenu}>
-                    <img
+                    <Image
                         src="/images/luxmi-logo.png"
                         alt="Luxmi InvestCare"
                         width={70}

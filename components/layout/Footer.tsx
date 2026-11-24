@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
+
 import {
     MapPin,
     Phone,
@@ -42,7 +44,7 @@ export default function Footer() {
                     {/* Company */}
                     <div>
 
-                        <img
+                        <Image
                             src="/images/luxmi-logo.png"
                             alt="Luxmi InvestCare"
                             width={70}

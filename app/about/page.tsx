@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {
     ShieldCheck,
     GraduationCap,
@@ -140,12 +141,13 @@ export default function AboutPage() {
 
                         <div className="overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 shadow-sm">
 
-                            <img
+                            <Image
                                 src="/images/luxmi-investor-education-office.webp"
                                 alt="Luxmi InvestCare investor education office with AMFI registration and investor awareness messaging"
+                                width={1200}
+                                height={800}
                                 className="h-full min-h-[420px] w-full object-cover"
                             />
-
                         </div>
 
                     </div>

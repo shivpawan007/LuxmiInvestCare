@@ -90,21 +90,12 @@ Please share investor education and information related to this illustration.`,
         );
     }
 
-    function openCall() {
-        record("call");
+    const emailSubject = encodeURIComponent(
+        `${reportTitle} - Investor Education Enquiry`,
+    );
 
-        window.location.href =
-            CONTACT.phone;
-    }
-
-    function openEmail() {
-        record("email");
-
-        window.location.href =
-            `${CONTACT.email}?subject=${encodeURIComponent(
-                `${reportTitle} - Investor Education Enquiry`,
-            )}&body=${encodeURIComponent(
-                `Hello Luxmi InvestCare,
+    const emailBody = encodeURIComponent(
+        `Hello Luxmi InvestCare,
 
 I would like information related to this investor education illustration.
 
@@ -116,18 +107,10 @@ Illustrative Returns: ${formatINR(estimatedReturns)}
 Illustrative Projected Value: ${formatINR(maturityValue)}
 
 Please share investor education and information related to this illustration.`,
-            )}`;
-    }
+    );
 
-    function openWebsite() {
-        record("website");
-
-        window.open(
-            CONTACT.website,
-            "_blank",
-            "noopener,noreferrer",
-        );
-    }
+    const emailHref =
+        `${CONTACT.email}?subject=${emailSubject}&body=${emailBody}`;
 
     return (
         <section className="mt-10 rounded-2xl border border-green-100 bg-gradient-to-br from-green-50 to-white p-6 shadow-sm">
@@ -162,41 +145,56 @@ Please share investor education and information related to this illustration.`,
                 </button>
 
                 {/* Call */}
-                <button
-                    type="button"
-                    onClick={openCall}
+                <a
+                    href={CONTACT.phone}
+                    onClick={() => record("call")}
                     className="flex items-center justify-center gap-2 rounded-xl border border-green-200 bg-white px-4 py-3 text-sm font-semibold text-green-800 transition hover:bg-green-50"
                 >
                     <Phone className="h-5 w-5" />
                     Call Us
-                </button>
+                </a>
 
                 {/* Email */}
-                <button
-                    type="button"
-                    onClick={openEmail}
+                <a
+                    href={emailHref}
+                    onClick={() => record("email")}
                     className="flex items-center justify-center gap-2 rounded-xl border border-green-200 bg-white px-4 py-3 text-sm font-semibold text-green-800 transition hover:bg-green-50"
                 >
                     <Mail className="h-5 w-5" />
-                    Email
-                </button>
+                    Email Us
+                </a>
 
                 {/* Website */}
                 <button
                     type="button"
-                    onClick={openWebsite}
+                    onClick={() => {
+                        record("website");
+
+                        window.open(
+                            CONTACT.website,
+                            "_blank",
+                            "noopener,noreferrer",
+                        );
+                    }}
                     className="flex items-center justify-center gap-2 rounded-xl border border-green-200 bg-white px-4 py-3 text-sm font-semibold text-green-800 transition hover:bg-green-50"
                 >
                     <Globe className="h-5 w-5" />
-                    Website
+                    Visit Website
                 </button>
 
             </div>
 
-            <p className="mt-5 text-center text-xs text-slate-500">
-                WhatsApp: {CONTACT.whatsappDisplay} ·{" "}
-                info@luxmiinvestcare.com · www.luxmiInvestCare.com
-            </p>
+            <div className="mt-6 border-t border-green-100 pt-4 text-center">
+
+                <p className="text-sm text-slate-600">
+                    Luxmi InvestCare
+                </p>
+
+                <p className="mt-1 font-semibold text-green-800">
+                    {CONTACT.whatsappDisplay}
+                </p>
+
+            </div>
 
         </section>
     );

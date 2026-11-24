@@ -5,7 +5,6 @@ import { motion } from "framer-motion";
 import {
   Landmark,
   PiggyBank,
-  ShieldCheck,
   GraduationCap,
   Users,
 } from "lucide-react";

@@ -88,17 +88,15 @@ export default function CalculatorCTA() {
                             </Button>
                         </Link>
 
-                        <Button
-                            type="button"
-                            variant="secondary"
-                            onClick={() => {
-                                window.location.href =
-                                    "/contact";
-                            }}
-                            className="flex w-full items-center justify-center gap-2"
-                        >
-                            Send Enquiry
-                        </Button>
+                        <Link href="/contact">
+                            <Button
+                                type="button"
+                                variant="secondary"
+                                className="flex w-full items-center justify-center gap-2"
+                            >
+                                Send Enquiry
+                            </Button>
+                        </Link>
 
                     </div>
 
@@ -110,7 +108,7 @@ export default function CalculatorCTA() {
                         <p className="mt-2 text-sm leading-6 text-slate-600">
                             AMFI-registered Mutual Fund Distributor | ARN: 365140
                             <br />
-                                                    </p>
+                        </p>
                     </div>
 
                 </div>

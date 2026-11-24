@@ -1,17 +1,21 @@
 "use client";
 
+
 import { motion } from "framer-motion";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { useRouter } from "next/navigation";
+import Image from "next/image";
 
 export default function Hero() {
+    const router = useRouter();
+
     return (
         <section
             id="home"
             className="section bg-soft overflow-hidden"
         >
             <div className="container-custom">
-
                 <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
 
                     {/* Left Content */}
@@ -55,9 +59,7 @@ export default function Hero() {
                             <Button
                                 size="lg"
                                 className="btn-primary"
-                                onClick={() => {
-                                    window.location.href = "/contact";
-                                }}
+                                onClick={() => router.push("/contact")}
                             >
                                 Get Started
                                 <ArrowRight className="ml-2 h-5 w-5" />
@@ -67,9 +69,7 @@ export default function Hero() {
                                 size="lg"
                                 variant="outline"
                                 className="btn-secondary"
-                                onClick={() => {
-                                    window.location.href = "/investor-education";
-                                }}
+                                onClick={() => router.push("/investor-education")}
                             >
                                 Learn More
                             </Button>
@@ -98,19 +98,17 @@ export default function Hero() {
                     >
                         <div className="image-card w-full max-w-xl">
 
-                            <img
+                            <Image
                                 src="/images/luxmi-compliance-hero.svg"
                                 alt="Luxmi InvestCare investor education office with branded workspace and investor awareness messaging"
                                 width={750}
                                 height={520}
                                 className="w-full object-cover"
                             />
-
                         </div>
                     </motion.div>
 
                 </div>
-
             </div>
         </section>
     );

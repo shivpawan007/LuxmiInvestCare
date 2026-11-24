@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import {
     CheckCircle2,
@@ -61,14 +62,13 @@ export default function About() {
                     >
                         <div className="image-card">
 
-                            <img
+                            <Image
                                 src="/images/luxmi-compliance-about.svg"
                                 alt="Luxmi InvestCare investor education office with branded workspace and risk-awareness messaging"
                                 width={700}
                                 height={650}
                                 className="w-full object-cover"
                             />
-
                         </div>
                     </motion.div>
 
