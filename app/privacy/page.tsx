@@ -47,7 +47,7 @@ export default function PrivacyPolicyPage() {
                             <p className="mt-3 leading-7">
                                 When you use the calculator report-sharing feature, the details
                                 you enter are used in the current browser session to enable the
-                                selected sharing action. The website's report-share history is
+                                selected sharing action. The website&apos;s report-share history is
                                 stored in browser local storage on your device.
                             </p>
                         </section>
