@@ -73,7 +73,7 @@ export default function UsersPage() {
             if (!response.ok) {
                 setError(
                     data.error ||
-                        "Unable to load users.",
+                    "Unable to load users.",
                 );
                 return;
             }
@@ -95,7 +95,11 @@ export default function UsersPage() {
     }
 
     useEffect(() => {
-        void loadUsers();
+        const timer = setTimeout(() => {
+            void loadUsers();
+        }, 0);
+
+        return () => clearTimeout(timer);
     }, []);
 
     function updateField(
@@ -144,7 +148,7 @@ export default function UsersPage() {
             if (!response.ok) {
                 setError(
                     data.error ||
-                        "Unable to create user.",
+                    "Unable to create user.",
                 );
                 return;
             }
@@ -214,7 +218,7 @@ export default function UsersPage() {
             if (!response.ok) {
                 setError(
                     data.error ||
-                        "Unable to update user.",
+                    "Unable to update user.",
                 );
                 return;
             }
@@ -548,11 +552,10 @@ export default function UsersPage() {
 
                                             <td className="px-5 py-4">
                                                 <span
-                                                    className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                                                        user.isActive
+                                                    className={`rounded-full px-3 py-1 text-xs font-semibold ${user.isActive
                                                             ? "bg-green-50 text-green-700"
                                                             : "bg-red-50 text-red-700"
-                                                    }`}
+                                                        }`}
                                                 >
                                                     {user.isActive
                                                         ? "Active"
@@ -563,7 +566,7 @@ export default function UsersPage() {
                                             <td className="px-5 py-4 text-sm text-slate-600">
                                                 {
                                                     user.lastLoginAt ||
-                                                        "Never"
+                                                    "Never"
                                                 }
                                             </td>
 
@@ -577,15 +580,14 @@ export default function UsersPage() {
                                                     }
                                                     disabled={
                                                         user.roleKey ===
-                                                            "ADMIN" &&
+                                                        "ADMIN" &&
                                                         user.email ===
-                                                            "admin@luxmiinvestcare.com"
+                                                        "admin@luxmiinvestcare.com"
                                                     }
-                                                    className={`rounded-lg px-3 py-2 text-xs font-semibold ${
-                                                        user.isActive
+                                                    className={`rounded-lg px-3 py-2 text-xs font-semibold ${user.isActive
                                                             ? "border border-red-300 text-red-700 hover:bg-red-50"
                                                             : "bg-green-700 text-white hover:bg-green-800"
-                                                    } disabled:cursor-not-allowed disabled:opacity-40`}
+                                                        } disabled:cursor-not-allowed disabled:opacity-40`}
                                                 >
                                                     {user.isActive
                                                         ? "Deactivate"

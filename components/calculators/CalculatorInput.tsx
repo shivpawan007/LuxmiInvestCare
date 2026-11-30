@@ -1,10 +1,6 @@
 "use client";
 
-import {
-  useEffect,
-  useState,
-  type ChangeEvent,
-} from "react";
+import { useState, type ChangeEvent } from "react";
 import { Minus, Plus } from "lucide-react";
 
 interface CalculatorInputProps {
@@ -14,48 +10,13 @@ interface CalculatorInputProps {
   max: number;
   step: number;
   onChange: (value: number) => void;
-
   prefix?: string;
   suffix?: string;
-
-  /**
-   * Formats the numeric value only.
-   *
-   * Examples:
-   * 48,00,000
-   * 12
-   * 5.5
-   */
-  formatValue?: (
-    value: number,
-  ) => string;
-
+  formatValue?: (value: number) => string;
   className?: string;
-
-  /**
-   * Hides the visual label inside CalculatorInput
-   * while preserving the accessible label.
-   *
-   * Useful when the parent component already renders
-   * an icon + visible label.
-   */
   hideLabel?: boolean;
-
-  /**
-   * Allows + / numeric input to extend the slider
-   * beyond the initial maximum.
-   */
   allowDynamicRange?: boolean;
-
-  /**
-   * Amount by which the slider maximum expands
-   * when the user moves beyond the current maximum.
-   */
   expansionStep?: number;
-
-  /**
-   * Absolute maximum allowed value.
-   */
   maxCap?: number;
 }
 
@@ -75,407 +36,162 @@ export default function CalculatorInput({
   expansionStep = 0,
   maxCap,
 }: CalculatorInputProps) {
-  const [inputValue, setInputValue] =
-    useState(String(value));
+  const [inputValue, setInputValue] = useState(String(value));
+  const [isFocused, setIsFocused] = useState(false);
+  const [dynamicMax, setDynamicMax] = useState(max);
 
-  const [isFocused, setIsFocused] =
-    useState(false);
-
-  const [dynamicMax, setDynamicMax] =
-    useState(max);
-
-  /*
-   * ----------------------------------------------------------
-   * FORMATTING
-   * ----------------------------------------------------------
-   */
-
-  const formatNumericValue = (
-    numericValue: number,
-  ): string => {
+  const formatNumericValue = (numericValue: number): string => {
     if (formatValue) {
-      return formatValue(
-        numericValue,
-      );
+      return formatValue(numericValue);
     }
 
-    return Math.round(
-      numericValue,
-    ).toLocaleString("en-IN");
+    return Math.round(numericValue).toLocaleString("en-IN");
   };
 
-  /*
-   * ----------------------------------------------------------
-   * STATE SYNCHRONISATION
-   * ----------------------------------------------------------
-   */
-
-  useEffect(() => {
-    if (!isFocused) {
-      setInputValue(
-        formatNumericValue(value),
-      );
-    } else {
-      setInputValue(
-        String(value),
-      );
-    }
-
-    if (!allowDynamicRange) {
-      setDynamicMax(max);
-      return;
-    }
-
-    setDynamicMax(
-      (currentMax) =>
-        Math.max(
-          currentMax,
-          max,
-          value,
-        ),
-    );
-  }, [
-    value,
-    max,
-    allowDynamicRange,
-    isFocused,
-  ]);
-
-  /*
-   * ----------------------------------------------------------
-   * RANGE MANAGEMENT
-   * ----------------------------------------------------------
-   */
+  // Derive the current range from props and state.
+  // This removes the need for state synchronization inside useEffect.
+  const currentDynamicMax = Math.max(dynamicMax, max, value);
 
   const growthStep =
-    expansionStep > 0
-      ? expansionStep
-      : Math.max(
-        step,
-        max - min,
-      );
+    expansionStep > 0 ? expansionStep : Math.max(step, max - min);
 
-  const effectiveMax =
-    allowDynamicRange
-      ? Math.min(
-        dynamicMax,
-        maxCap ??
-        Number.POSITIVE_INFINITY,
-      )
-      : max;
+  const effectiveMax = allowDynamicRange
+    ? Math.min(currentDynamicMax, maxCap ?? Number.POSITIVE_INFINITY)
+    : max;
 
-  const expandRangeIfNeeded = (
-    targetValue: number,
-  ) => {
-    if (
-      !allowDynamicRange ||
-      targetValue <= dynamicMax
-    ) {
+  const displayedInputValue = isFocused
+    ? inputValue
+    : formatNumericValue(value);
+
+  const expandRangeIfNeeded = (targetValue: number) => {
+    if (!allowDynamicRange || targetValue <= currentDynamicMax) {
       return;
     }
 
-    let nextMax =
-      dynamicMax;
+    let nextMax = currentDynamicMax;
 
-    while (
-      nextMax < targetValue
-    ) {
+    while (nextMax < targetValue) {
       nextMax += growthStep;
 
-      if (
-        typeof maxCap ===
-        "number" &&
-        nextMax >= maxCap
-      ) {
+      if (typeof maxCap === "number" && nextMax >= maxCap) {
         nextMax = maxCap;
         break;
       }
     }
 
     setDynamicMax(
-      Math.min(
-        nextMax,
-        maxCap ??
-        Number.POSITIVE_INFINITY,
-      ),
+      Math.min(nextMax, maxCap ?? Number.POSITIVE_INFINITY),
     );
   };
 
-  const clampValue = (
-    targetValue: number,
-  ) => {
-    return Math.min(
-      effectiveMax,
-      Math.max(
-        min,
-        targetValue,
-      ),
-    );
+  const clampValue = (targetValue: number) => {
+    return Math.min(effectiveMax, Math.max(min, targetValue));
   };
 
-  /*
-   * ----------------------------------------------------------
-   * VALUE UPDATE
-   * ----------------------------------------------------------
-   */
-
-  const updateValue = (
-    targetValue: number,
-  ) => {
-    if (
-      !Number.isFinite(
-        targetValue,
-      )
-    ) {
+  const updateValue = (targetValue: number) => {
+    if (!Number.isFinite(targetValue)) {
       return;
     }
 
-    expandRangeIfNeeded(
-      targetValue,
-    );
+    expandRangeIfNeeded(targetValue);
 
     const nextValue =
-      allowDynamicRange &&
-        targetValue > dynamicMax
-        ? Math.min(
-          targetValue,
-          maxCap ??
-          Number.POSITIVE_INFINITY,
-        )
-        : clampValue(
-          targetValue,
-        );
+      allowDynamicRange && targetValue > effectiveMax
+        ? Math.min(targetValue, maxCap ?? Number.POSITIVE_INFINITY)
+        : clampValue(targetValue);
 
-    onChange(
-      nextValue,
-    );
+    onChange(nextValue);
 
-    /*
-     * Display the formatted value while
-     * the field is not being actively edited.
-     */
-    if (!isFocused) {
-      setInputValue(
-        formatNumericValue(
-          nextValue,
-        ),
-      );
-    } else {
-      setInputValue(
-        String(nextValue),
-      );
+    if (isFocused) {
+      setInputValue(String(nextValue));
     }
   };
 
-  /*
-   * ----------------------------------------------------------
-   * +/- BUTTONS
-   * ----------------------------------------------------------
-   */
-
   const decrease = () => {
-    updateValue(
-      value - step,
-    );
+    updateValue(value - step);
   };
 
   const increase = () => {
-    updateValue(
-      value + step,
-    );
+    updateValue(value + step);
   };
-
-  /*
-   * ----------------------------------------------------------
-   * NUMBER FIELD
-   * ----------------------------------------------------------
-   */
 
   const handleNumberFocus = () => {
     setIsFocused(true);
-
-    /*
-     * Remove display formatting while editing.
-     * Example:
-     * 48,00,000 → 4800000
-     */
-    setInputValue(
-      String(value),
-    );
+    setInputValue(String(value));
   };
 
-  const handleNumberChange = (
-    event: ChangeEvent<HTMLInputElement>,
-  ) => {
-    const rawValue =
-      event.target.value;
+  const handleNumberChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const rawValue = event.target.value;
 
-    /*
-     * Keep only digits and one decimal point.
-     */
-    const cleanedValue =
-      rawValue
-        .replace(/,/g, "")
-        .replace(
-          /[^0-9.]/g,
-          "",
-        );
+    const cleanedValue = rawValue.replace(/,/g, "").replace(/[^0-9.]/g, "");
 
-    setInputValue(
-      cleanedValue,
-    );
+    setInputValue(cleanedValue);
 
-    if (
-      cleanedValue === ""
-    ) {
+    if (cleanedValue === "") {
       return;
     }
 
-    const parsedValue =
-      Number(
-        cleanedValue,
-      );
+    const parsedValue = Number(cleanedValue);
 
-    if (
-      !Number.isFinite(
-        parsedValue,
-      )
-    ) {
+    if (!Number.isFinite(parsedValue)) {
       return;
     }
 
-    expandRangeIfNeeded(
-      parsedValue,
-    );
+    expandRangeIfNeeded(parsedValue);
 
-    const safeValue =
-      allowDynamicRange
-        ? Math.min(
-          parsedValue,
-          maxCap ??
-          Number.POSITIVE_INFINITY,
-        )
-        : clampValue(
-          parsedValue,
-        );
+    const safeValue = allowDynamicRange
+      ? Math.min(parsedValue, maxCap ?? Number.POSITIVE_INFINITY)
+      : clampValue(parsedValue);
 
-    onChange(
-      Math.max(
-        min,
-        safeValue,
-      ),
-    );
+    onChange(Math.max(min, safeValue));
   };
 
   const handleBlur = () => {
     setIsFocused(false);
 
-    const parsedValue =
-      Number(
-        inputValue
-          .replace(/,/g, ""),
-      );
+    const parsedValue = Number(inputValue.replace(/,/g, ""));
 
-    if (
-      !Number.isFinite(
-        parsedValue,
-      )
-    ) {
-      setInputValue(
-        formatNumericValue(
-          value,
-        ),
-      );
+    if (!Number.isFinite(parsedValue)) {
+      setInputValue(formatNumericValue(value));
       return;
     }
 
-    updateValue(
-      parsedValue,
-    );
-
-    setInputValue(
-      formatNumericValue(
-        Math.max(
-          min,
-          clampValue(
-            parsedValue,
-          ),
-        ),
-      ),
-    );
+    updateValue(parsedValue);
   };
 
-  /*
-   * ----------------------------------------------------------
-   * SLIDER
-   * ----------------------------------------------------------
-   */
-
-  const handleSliderChange = (
-    event: ChangeEvent<HTMLInputElement>,
-  ) => {
-    updateValue(
-      Number(
-        event.target.value,
-      ),
-    );
+  const handleSliderChange = (event: ChangeEvent<HTMLInputElement>) => {
+    updateValue(Number(event.target.value));
   };
 
-  /*
-   * ----------------------------------------------------------
-   * BUTTON STATES
-   * ----------------------------------------------------------
-   */
-
-  const minimumReached =
-    value <= min;
+  const minimumReached = value <= min;
 
   const maximumReached =
-    typeof maxCap ===
-      "number"
+    typeof maxCap === "number"
       ? value >= maxCap
-      : !allowDynamicRange &&
-      value >= max;
-
-  /*
-   * ----------------------------------------------------------
-   * RENDER
-   * ----------------------------------------------------------
-   */
+      : !allowDynamicRange && value >= max;
 
   return (
-    <div
-      className={`space-y-3 ${className}`}
-    >
-      {/* =====================================================
-          LABEL + +/- CONTROL
-      ====================================================== */}
+    <div className={`space-y-3 ${className}`}>
+      {/* LABEL + +/- CONTROL */}
       <div className="flex items-center justify-between gap-4">
-
         <label
           className={
-            hideLabel
-              ? "sr-only"
-              : "text-sm font-semibold text-slate-700"
+            hideLabel ? "sr-only" : "text-sm font-semibold text-slate-700"
           }
         >
           {label}
         </label>
 
         <div
-          className={`flex items-center overflow-hidden rounded-xl border border-slate-300 bg-white ${hideLabel
-            ? "ml-auto"
-            : ""
-            }`}
+          className={`flex items-center overflow-hidden rounded-xl border border-slate-300 bg-white ${
+            hideLabel ? "ml-auto" : ""
+          }`}
         >
-
           {/* MINUS */}
           <button
             type="button"
             onClick={decrease}
-            disabled={
-              minimumReached
-            }
+            disabled={minimumReached}
             aria-label={`Decrease ${label}`}
             className="flex h-10 w-10 items-center justify-center text-slate-600 transition hover:bg-emerald-50 hover:text-emerald-700 disabled:cursor-not-allowed disabled:opacity-40"
           >
@@ -484,57 +200,29 @@ export default function CalculatorInput({
 
           {/* VALUE FIELD */}
           <div className="relative flex h-10 items-center">
-
             {prefix && (
-              <span
-                className="pointer-events-none absolute left-2 text-sm font-semibold text-emerald-700"
-              >
+              <span className="pointer-events-none absolute left-2 text-sm font-semibold text-emerald-700">
                 {prefix}
               </span>
             )}
 
             <input
               type="text"
-              inputMode={
-                step % 1 === 0
-                  ? "numeric"
-                  : "decimal"
-              }
-              value={
-                inputValue
-              }
+              inputMode={step % 1 === 0 ? "numeric" : "decimal"}
+              value={displayedInputValue}
               min={min}
-              max={
-                allowDynamicRange
-                  ? maxCap ??
-                  undefined
-                  : max
-              }
-              aria-label={
-                label
-              }
-              onFocus={
-                handleNumberFocus
-              }
-              onChange={
-                handleNumberChange
-              }
-              onBlur={
-                handleBlur
-              }
-              className={`h-full w-32 border-x border-slate-300 bg-white px-3 text-center text-sm font-semibold text-slate-900 outline-none focus:border-emerald-600 ${prefix
-                ? "pl-7"
-                : ""
-                } ${suffix
-                  ? "pr-10"
-                  : ""
-                }`}
+              max={allowDynamicRange ? (maxCap ?? undefined) : max}
+              aria-label={label}
+              onFocus={handleNumberFocus}
+              onChange={handleNumberChange}
+              onBlur={handleBlur}
+              className={`h-full w-32 border-x border-slate-300 bg-white px-3 text-center text-sm font-semibold text-slate-900 outline-none focus:border-emerald-600 ${
+                prefix ? "pl-7" : ""
+              } ${suffix ? "pr-10" : ""}`}
             />
 
             {suffix && (
-              <span
-                className="pointer-events-none absolute right-2 text-sm font-semibold text-slate-500"
-              >
+              <span className="pointer-events-none absolute right-2 text-sm font-semibold text-slate-500">
                 {suffix}
               </span>
             )}
@@ -544,9 +232,7 @@ export default function CalculatorInput({
           <button
             type="button"
             onClick={increase}
-            disabled={
-              maximumReached
-            }
+            disabled={maximumReached}
             aria-label={`Increase ${label}`}
             className="flex h-10 w-10 items-center justify-center text-slate-600 transition hover:bg-emerald-50 hover:text-emerald-700 disabled:cursor-not-allowed disabled:opacity-40"
           >
@@ -555,51 +241,35 @@ export default function CalculatorInput({
         </div>
       </div>
 
-      {/* =====================================================
-          SLIDER
-      ====================================================== */}
+      {/* SLIDER */}
       <input
         type="range"
         min={min}
         max={effectiveMax}
         step={step}
-        value={Math.min(
-          value,
-          effectiveMax,
-        )}
-        onChange={
-          handleSliderChange
-        }
+        value={Math.min(value, effectiveMax)}
+        onChange={handleSliderChange}
         aria-label={`${label} slider`}
         className="h-2 w-full cursor-pointer accent-emerald-600"
       />
 
-      {/* =====================================================
-          RANGE LABELS
-      ====================================================== */}
+      {/* RANGE LABELS */}
       <div className="flex items-center justify-between text-xs text-slate-400">
-
         <span>
           {prefix}
-          {formatNumericValue(
-            min,
-          )}
+          {formatNumericValue(min)}
           {suffix}
         </span>
 
         <span className="font-semibold text-emerald-700">
           {prefix}
-          {formatNumericValue(
-            value,
-          )}
+          {formatNumericValue(value)}
           {suffix}
         </span>
 
         <span>
           {prefix}
-          {formatNumericValue(
-            effectiveMax,
-          )}
+          {formatNumericValue(effectiveMax)}
           {suffix}
         </span>
       </div>
