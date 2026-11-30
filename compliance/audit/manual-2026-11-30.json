@@ -1,0 +1,176 @@
+{
+  "auditVersion": "3.0",
+  "auditType": "weekly-compliance-audit-manual-review",
+  "generatedAt": "2026-11-30T00:32:34Z",
+  "localGeneratedAt": "2026-11-30T06:02:34+05:30",
+  "branch": "main",
+  "baseUrl": "https://www.luxmiinvestcare.com",
+  "status": "FAIL",
+  "executionStatus": "PARTIAL",
+  "note": "Full audit not executed. Runtime DNS resolution to the production domain failed, repository checkout/npm execution is unavailable, and the connected GitHub tools do not provide workflow dispatch. The scheduled GitHub Actions cron run is configured for 03:17 UTC (08:47 IST) and had not yet reached its scheduled time when this review was prepared. This report preserves prior verified results and records today's partial checks; it is not a fresh npm/build/HTTP audit.",
+  "latestPersistedAudit": {
+    "generatedAt": "2026-11-28T11:44:01.333Z",
+    "commit": "776d36a83418df3d374af3158a58bdf3b5cc6fcf",
+    "sourceFilesChecked": 115,
+    "publicRoutesDiscovered": 13,
+    "productionDependencyAudit": {
+      "counts": {
+        "info": 0,
+        "low": 1,
+        "moderate": 0,
+        "high": 1,
+        "critical": 1,
+        "total": 3
+      },
+      "status": "FAIL",
+      "packageAdvisoriesUnavailableInSummary": true
+    },
+    "fullDependencyAudit": {
+      "counts": {
+        "info": 0,
+        "low": 1,
+        "moderate": 3,
+        "high": 1,
+        "critical": 1,
+        "total": 6
+      },
+      "developmentOnlyPackages": [
+        {
+          "name": "@eslint/config-array",
+          "severity": "moderate",
+          "fixAvailable": true
+        },
+        {
+          "name": "eslint",
+          "severity": "moderate",
+          "fixAvailable": true
+        },
+        {
+          "name": "minimatch",
+          "severity": "moderate",
+          "fixAvailable": true
+        }
+      ],
+      "developmentOnlyPackageCount": 3
+    },
+    "sourceComplianceScan": "PASS (115 files)",
+    "requiredRouteProbe": {
+      "passed": 13,
+      "failed": 0,
+      "lastVerifiedAt": "2026-11-28T11:44:01.333Z",
+      "statuses": "All required routes HTTP 200 in the last persisted probe"
+    },
+    "routeContentFinding": {
+      "severity": "high",
+      "rule": "promotion.return-on-investment",
+      "route": "/calculators/sip",
+      "status": "Last formal audit reported this finding"
+    },
+    "regulatoryWatch": {
+      "generatedAt": "2026-11-28T11:43:19.863Z",
+      "sourcesChecked": 4,
+      "failures": 2,
+      "failedSources": [
+        "sebi-regulations",
+        "sebi-mf-master-circulars"
+      ],
+      "changes": [],
+      "status": "FAIL"
+    },
+    "build": {
+      "lastKnownResult": "PASS",
+      "lastKnownDate": "2026-11-16",
+      "currentRun": "NOT_EXECUTED"
+    }
+  },
+  "currentManualChecks": {
+    "performedAt": "2026-11-30T00:32:34Z",
+    "productionDomainDirectHttpProbe": "NOT_EXECUTED",
+    "runtimeNetworkFailure": "DNS resolution failed (curl: Could not resolve www.luxmiinvestcare.com)",
+    "npmAuditProduction": "NOT_EXECUTED",
+    "npmAuditFull": "NOT_EXECUTED",
+    "complianceContentScan": "NOT_EXECUTED",
+    "productionBuild": "NOT_EXECUTED",
+    "liveRouteHttpProbe": "NOT_EXECUTED",
+    "webReaderRouteRetrieval": {
+      "routesRetrieved": 13,
+      "routeList": [
+        "/",
+        "/about",
+        "/services",
+        "/calculators",
+        "/calculators/sip",
+        "/calculators/lumpsum",
+        "/calculators/swp",
+        "/calculators/step-up-sip",
+        "/education",
+        "/investor-education",
+        "/contact",
+        "/privacy",
+        "/disclosures"
+      ],
+      "caveat": "Page retrieval through web reader is not an HTTP status probe and does not establish current HTTP status for every route."
+    },
+    "sipPageContentReview": {
+      "route": "/calculators/sip",
+      "retrievedToday": true,
+      "exactLegacyLabelFound": "Return on Investment",
+      "exactLegacyLabelFinding": false,
+      "oldValue316_3PercentFound": false,
+      "currentPageUsesIllustrativeTerms": "Estimated Returns; Illustrative Return Assumption; Estimated Illustrative Future Value",
+      "caveat": "This is an extracted page-content review, not a raw HTML scan or execution of the compliance scanner. The old formal finding appears likely addressed but is not cleared by a fresh audit."
+    },
+    "regulatoryManualReview": {
+      "sebiMasterCircularListingRetrievedViaSearch": true,
+      "resultRefs": [
+        "turn403757search1",
+        "turn403757search2",
+        "turn403757search6"
+      ],
+      "priorSourceFailuresRemain": "Two SEBI source endpoints failed in the 2026-11-28 automated watch; no full six-source regulatory watch was executed today."
+    },
+    "reportPersistence": "SAVED (separate manual report; latest.json left unchanged)"
+  },
+  "findings": [
+    {
+      "severity": "critical",
+      "rule": "dependencies.production-critical-vulnerability",
+      "source": "latest persisted production audit (2026-11-28)",
+      "count": 1
+    },
+    {
+      "severity": "high",
+      "rule": "dependencies.production-high-vulnerability",
+      "source": "latest persisted production audit (2026-11-28)",
+      "count": 1
+    },
+    {
+      "severity": "medium",
+      "rule": "dependencies.development-only-vulnerabilities",
+      "source": "latest persisted full audit (2026-11-28)",
+      "count": 3,
+      "warningOnly": true
+    },
+    {
+      "severity": "review",
+      "rule": "regulatory-source.fetch-error",
+      "source": "latest regulatory watch (2026-11-28)",
+      "failedSources": [
+        "sebi-regulations",
+        "sebi-mf-master-circulars"
+      ]
+    },
+    {
+      "severity": "unverified",
+      "rule": "fresh-audit-not-executed",
+      "checks": [
+        "npm audit --omit=dev",
+        "npm audit",
+        "compliance:scan",
+        "build",
+        "live route HTTP probe"
+      ]
+    }
+  ],
+  "statusCriteria": "FAIL until fresh production audit reports zero HIGH/CRITICAL, fresh source scan and build pass, and direct HTTP route probe confirms required routes."
+}
