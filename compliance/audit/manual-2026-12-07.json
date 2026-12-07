@@ -1,0 +1,138 @@
+{
+  "auditVersion": "3.0",
+  "auditType": "weekly-compliance-audit-execution-review",
+  "generatedAt": "2026-12-07T00:22:03Z",
+  "localGeneratedAt": "2026-12-07T05:52:03+05:30",
+  "branch": "main",
+  "baseUrl": "https://www.luxmiinvestcare.com",
+  "status": "FAIL",
+  "executionStatus": "BLOCKED_AT_INSTALL",
+  "workflow": {
+    "name": "Weekly Random Compliance Audit",
+    "runNumber": 96,
+    "runId": 47646082354,
+    "url": "https://github.com/shivpawan007/LuxmiInvestCare/actions/runs/47646082354",
+    "scheduledAttemptStartedAt": "2026-12-06T11:52:07Z",
+    "jobId": 146071223255,
+    "failedStep": "Install dependencies (npm ci)",
+    "failureCode": "EUSAGE",
+    "failureMessage": "npm ci requires package.json and package-lock.json to be in sync. Lockfile eslint@10.8.0 does not satisfy package.json eslint@^9.39.5; lockfile eslint-config-next@0.2.4 does not satisfy package.json eslint-config-next@^16.4.0. Additional eslint transitive entries are missing or version-mismatched.",
+    "downstreamStepsSkipped": [
+      "Check official SEBI and AMFI regulatory sources",
+      "Create regulatory review issue",
+      "Run compliance scan",
+      "Run dependency security audit",
+      "Run production build",
+      "Run weekly random audit",
+      "Fail workflow when audit failed"
+    ],
+    "evidence": "Workflow job logs confirm checkout and Node setup succeeded; npm ci exited with EUSAGE before all audit/build/probe commands."
+  },
+  "currentExecution": {
+    "productionNpmAudit": "NOT_EXECUTED",
+    "fullNpmAudit": "NOT_EXECUTED",
+    "complianceContentScan": "NOT_EXECUTED",
+    "productionBuild": "NOT_EXECUTED",
+    "liveRequiredRouteProbe": "NOT_EXECUTED",
+    "regulatoryWatch": "NOT_EXECUTED",
+    "reportArtifactUpload": "SUCCESS (but the audit evidence was not freshly generated)",
+    "reportCommitStep": "SUCCESS"
+  },
+  "packageManifestLockfileMismatch": {
+    "packageJson": {
+      "eslint": "^9.39.5",
+      "eslintConfigNext": "^16.4.0"
+    },
+    "packageLock": {
+      "eslint": "10.8.0",
+      "eslintConfigNext": "0.2.4"
+    },
+    "additionalNpmCiErrors": [
+      "@eslint/config-array version mismatch",
+      "@eslint/config-helpers version mismatch",
+      "@eslint/core version mismatch",
+      "@eslint/eslintrc missing",
+      "@eslint/js missing",
+      "@eslint/plugin-kit version mismatch",
+      "eslint-scope version mismatch",
+      "eslint-visitor-keys version mismatch",
+      "espree version mismatch",
+      "minimatch version mismatch",
+      "multiple eslint-config-next transitive dependencies missing"
+    ],
+    "recommendedCorrection": "On a clean working branch, run npm install using the committed package.json and chosen compatible dependency versions, review package-lock.json changes, then run npm ci to verify reproducibility before merging."
+  },
+  "lastPersistedAudit": {
+    "generatedAt": "2026-11-28T11:44:01.333Z",
+    "commit": "776d36a83418df3d374af3158a58bdf3b5cc6fcf",
+    "sourceFilesChecked": 115,
+    "productionDependencyCounts": {
+      "info": 0,
+      "low": 1,
+      "moderate": 0,
+      "high": 1,
+      "critical": 1,
+      "total": 3
+    },
+    "fullDependencyCounts": {
+      "info": 0,
+      "low": 1,
+      "moderate": 3,
+      "high": 1,
+      "critical": 1,
+      "total": 6
+    },
+    "developmentOnlyPackages": [
+      "@eslint/config-array",
+      "eslint",
+      "minimatch"
+    ],
+    "sourceComplianceScan": "PASS",
+    "requiredRoutes": {
+      "passed": 13,
+      "failed": 0
+    },
+    "liveContentFinding": {
+      "severity": "high",
+      "rule": "promotion.return-on-investment",
+      "route": "/calculators/sip"
+    },
+    "regulatoryWatch": {
+      "status": "FAIL",
+      "failures": [
+        "sebi-regulations",
+        "sebi-mf-master-circulars"
+      ]
+    },
+    "productionBuild": "No current-run result; last previously recorded PASS was 2026-11-16"
+  },
+  "findings": [
+    {
+      "severity": "critical",
+      "rule": "workflow.install.npm-ci-lockfile-out-of-sync",
+      "message": "The workflow could not install dependencies, so no fresh compliance or security result was produced."
+    },
+    {
+      "severity": "unverified",
+      "rule": "production-dependency-audit-not-executed",
+      "message": "Do not treat the 28 November vulnerability counts as current; they are the last persisted evidence."
+    },
+    {
+      "severity": "unverified",
+      "rule": "full-dependency-audit-not-executed"
+    },
+    {
+      "severity": "unverified",
+      "rule": "compliance-content-scan-not-executed"
+    },
+    {
+      "severity": "unverified",
+      "rule": "production-build-not-executed"
+    },
+    {
+      "severity": "unverified",
+      "rule": "live-required-route-probe-not-executed"
+    }
+  ],
+  "statusCriteria": "FAIL until package.json and package-lock.json are synchronized, npm ci succeeds, and fresh production/full npm audits, compliance scan, production build, regulatory watch, and all required live HTTP route probes complete."
+}
