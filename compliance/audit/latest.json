@@ -1,8 +1,8 @@
 {
   "auditVersion": "3.0",
   "auditType": "weekly-random-compliance",
-  "generatedAt": "2026-11-28T11:44:01.333Z",
-  "commit": "776d36a83418df3d374af3158a58bdf3b5cc6fcf",
+  "generatedAt": "2026-12-07T17:19:19.078Z",
+  "commit": "c35842b6182a78a6bc86a9e6e47d1be4b33f5e31",
   "branch": "main",
   "baseUrl": "https://www.luxmiinvestcare.com",
   "sourceFilesChecked": 115,
@@ -24,74 +24,68 @@
   ],
   "randomSample": {
     "sourceFiles": [
-      "app/admin/layout.tsx",
-      "components/layout/Header.tsx",
-      "components/ui/badge.tsx",
-      "components/common/FeatureCard.tsx",
-      "components/calculators/CalculatorHero.tsx",
-      "components/calculators/SIPDisclaimer.tsx",
-      "components/calculators/CalculatorShare.tsx",
-      "app/privacy/page.tsx"
+      "components/calculators/sharing/reportShare.ts",
+      "app/calculators/step-up-sip/page.tsx",
+      "app/api/admin/leads/[id]/route.ts",
+      "components/calculators/CalculatorCard.tsx",
+      "components/home/About.tsx",
+      "app/investor-education/page.tsx",
+      "app/api/auth/logout/route.ts",
+      "components/home/WhyChoose.tsx"
     ],
     "routes": [
-      "/investor-education",
       "/disclosures",
-      "/privacy",
-      "/services",
-      "/"
+      "/calculators/step-up-sip",
+      "/calculators/sip",
+      "/calculators/swp",
+      "/calculators"
     ]
   },
   "checks": {
-    "forbiddenPromotionalLanguage": false,
+    "forbiddenPromotionalLanguage": true,
     "mfdIdentity": true,
     "arn365140": true,
     "mfdTagline": true,
     "distributionRemunerationDisclosure": true,
     "standardRiskWarning": true,
     "liveRouteProbe": true,
-    "dependencyAudit": false
+    "dependencyAudit": true
   },
   "dependencyAudit": {
     "counts": {
       "info": 0,
-      "low": 1,
+      "low": 0,
       "moderate": 0,
-      "high": 1,
-      "critical": 1,
-      "total": 3
+      "high": 0,
+      "critical": 0,
+      "total": 0
     },
-    "total": 3
+    "total": 0
   },
   "fullDependencyAudit": {
     "counts": {
       "info": 0,
       "low": 1,
-      "moderate": 3,
-      "high": 1,
+      "moderate": 0,
+      "high": 0,
       "critical": 1,
-      "total": 6
+      "total": 2
     },
     "developmentOnlyPackages": [
       {
-        "name": "@eslint/config-array",
-        "severity": "moderate",
-        "range": "0.23.0 - 0.23.5",
-        "fixAvailable": true
-      },
-      {
-        "name": "eslint",
-        "severity": "moderate",
-        "range": "10.0.0-alpha.0 - 10.14.0",
+        "name": "cross-spawn",
+        "severity": "critical",
+        "range": "7.0.0 - 7.1.0",
         "fixAvailable": true
       },
       {
         "name": "minimatch",
-        "severity": "moderate",
-        "range": "7.0.0 - 11.0.0",
+        "severity": "low",
+        "range": "11.0.6 - 11.0.9",
         "fixAvailable": true
       }
     ],
-    "developmentOnlyPackageCount": 3
+    "developmentOnlyPackageCount": 2
   },
   "routeResults": [
     {
@@ -99,7 +93,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 1586,
+      "durationMs": 897,
       "findings": []
     },
     {
@@ -107,7 +101,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 506,
+      "durationMs": 175,
       "findings": []
     },
     {
@@ -115,7 +109,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 275,
+      "durationMs": 156,
       "findings": []
     },
     {
@@ -123,7 +117,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 273,
+      "durationMs": 242,
       "findings": []
     },
     {
@@ -131,21 +125,15 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 292,
-      "findings": [
-        {
-          "severity": "high",
-          "rule": "promotion.return-on-investment",
-          "route": "/calculators/sip"
-        }
-      ]
+      "durationMs": 224,
+      "findings": []
     },
     {
       "route": "/calculators/lumpsum",
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 289,
+      "durationMs": 188,
       "findings": []
     },
     {
@@ -153,7 +141,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 522,
+      "durationMs": 209,
       "findings": []
     },
     {
@@ -161,7 +149,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 296,
+      "durationMs": 190,
       "findings": []
     },
     {
@@ -169,7 +157,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 275,
+      "durationMs": 147,
       "findings": []
     },
     {
@@ -177,7 +165,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 277,
+      "durationMs": 162,
       "findings": []
     },
     {
@@ -185,7 +173,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 274,
+      "durationMs": 161,
       "findings": []
     },
     {
@@ -193,7 +181,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 273,
+      "durationMs": 205,
       "findings": []
     },
     {
@@ -201,32 +189,21 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 273,
+      "durationMs": 189,
       "findings": []
     }
   ],
   "findings": [
     {
-      "severity": "critical",
-      "rule": "dependencies.production-high-or-critical-vulnerabilities",
-      "file": "npm-audit-production.json"
-    },
-    {
       "severity": "medium",
       "rule": "dependencies.development-only-vulnerabilities",
-      "packageCount": 3,
+      "packageCount": 2,
       "packages": [
-        "@eslint/config-array",
-        "eslint",
+        "cross-spawn",
         "minimatch"
       ],
       "note": "Development-tree findings are warnings unless also present in the production audit."
-    },
-    {
-      "severity": "high",
-      "rule": "promotion.return-on-investment",
-      "route": "/calculators/sip"
     }
   ],
-  "status": "FAIL"
+  "status": "WARN"
 }
