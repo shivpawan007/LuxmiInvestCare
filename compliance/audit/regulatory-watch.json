@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-07T17:18:30.356Z",
+  "generatedAt": "2026-12-08T14:23:20.179Z",
   "purpose": "Detect changes in official SEBI/AMFI sources so MFD website rules can be reviewed before publication.",
   "automaticPolicy": "A source change triggers review; the workflow must not silently rewrite compliance content or make legal interpretations.",
   "sources": [
@@ -14,7 +14,7 @@
         "new circular date",
         "new MFD guidance"
       ],
-      "checkedAt": "2026-12-07T17:18:15.768Z",
+      "checkedAt": "2026-12-08T14:23:06.955Z",
       "finalUrl": "https://www.amfiindia.com/distributor/amfi-circulars",
       "status": 200,
       "ok": true,
@@ -32,7 +32,7 @@
         "code of conduct changes",
         "advertising and sales literature changes"
       ],
-      "checkedAt": "2026-12-07T17:18:21.414Z",
+      "checkedAt": "2026-12-08T14:23:12.611Z",
       "finalUrl": "https://www.amfiindia.com/uploads/AMFI_Master_Cicular_for_MF_Ds_3c7f5ee44f.pdf",
       "status": 200,
       "ok": true,
@@ -49,7 +49,7 @@
         "code of conduct changes",
         "MFD obligations"
       ],
-      "checkedAt": "2026-12-07T17:18:22.904Z",
+      "checkedAt": "2026-12-08T14:23:14.215Z",
       "finalUrl": "https://www.amfiindia.com/distributor/mutual-funds-introduction?zoneName=CodeOfConduct",
       "status": 200,
       "ok": true,
@@ -69,7 +69,7 @@
         "scheme-specific recommendations",
         "advertising and social media requirements"
       ],
-      "checkedAt": "2026-12-07T17:18:25.535Z",
+      "checkedAt": "2026-12-08T14:23:15.862Z",
       "finalUrl": "https://www.amfiindia.com/Themes/Theme1/downloads/FAQsonRoleofMFDsAdvts.pdf",
       "status": 200,
       "ok": true,
@@ -86,13 +86,13 @@
         "Mutual Funds Regulations amendments",
         "new applicable regulations"
       ],
-      "checkedAt": "2026-12-07T17:18:28.669Z",
+      "checkedAt": "2026-12-08T14:23:18.938Z",
       "finalUrl": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=6&smid=0&ssid=3",
       "status": 200,
       "ok": true,
       "contentType": "text/html;charset=UTF-8",
       "bytes": 43590,
-      "sha256": "2672d7bf4319ce4cc046466567c441bfee199bab46ad12a15fb937699c8767bc"
+      "sha256": "809a2bb632d0a3747d8adc3062b0f389e74487c8b7f448b258472fde099b72e4"
     },
     {
       "id": "sebi-mf-master-circulars",
@@ -103,33 +103,33 @@
         "new or amended Mutual Fund master circular",
         "applicable distributor guidance"
       ],
-      "checkedAt": "2026-12-07T17:18:30.356Z",
+      "checkedAt": "2026-12-08T14:23:20.178Z",
       "finalUrl": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=1&ssid=6",
       "status": 200,
       "ok": true,
       "contentType": "text/html;charset=UTF-8",
       "bytes": 40899,
-      "sha256": "d42b9bd2b866b05efa08a6b8ad6a018272cec582c7b55ff52d06d4c259440a08"
+      "sha256": "69875eba2d182f48468b1d0f63ffe6b2e0d5db1df5e87d7dff638ca7dadf9b40"
     }
   ],
   "changes": [
     {
-      "id": "amfi-mfd-circulars",
-      "authority": "AMFI",
-      "url": "https://www.amfiindia.com/distributor/amfi-circulars",
-      "previousSha256": "1059d04c8629ebae7ebed03e8548a87a2f63aa7f829a9aa9608562de54d8f4ee",
-      "currentSha256": "041406cf819db53c5327d3046f7d941bede502f54fb31d0a1eb9819249a93daa",
-      "previousCheckedAt": "2026-11-28T11:42:52.278Z",
-      "currentCheckedAt": "2026-12-07T17:18:15.768Z"
+      "id": "sebi-regulations",
+      "authority": "SEBI",
+      "url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=6&smid=0&ssid=3",
+      "previousSha256": "2672d7bf4319ce4cc046466567c441bfee199bab46ad12a15fb937699c8767bc",
+      "currentSha256": "809a2bb632d0a3747d8adc3062b0f389e74487c8b7f448b258472fde099b72e4",
+      "previousCheckedAt": "2026-12-07T17:18:28.669Z",
+      "currentCheckedAt": "2026-12-08T14:23:18.938Z"
     },
     {
-      "id": "amfi-code-of-conduct",
-      "authority": "AMFI",
-      "url": "https://www.amfiindia.com/distributor/mutual-funds-introduction?zoneName=CodeOfConduct",
-      "previousSha256": "0b004b88c39f159437191071ffe601b52ea02072a522479e7a31e7d48732ff43",
-      "currentSha256": "05ed9c3e9d60d7b41d374b9509092f12034efc06d9e48b3859b129017ab0503b",
-      "previousCheckedAt": "2026-11-28T11:42:58.962Z",
-      "currentCheckedAt": "2026-12-07T17:18:22.904Z"
+      "id": "sebi-mf-master-circulars",
+      "authority": "SEBI",
+      "url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=1&ssid=6",
+      "previousSha256": "d42b9bd2b866b05efa08a6b8ad6a018272cec582c7b55ff52d06d4c259440a08",
+      "currentSha256": "69875eba2d182f48468b1d0f63ffe6b2e0d5db1df5e87d7dff638ca7dadf9b40",
+      "previousCheckedAt": "2026-12-07T17:18:30.356Z",
+      "currentCheckedAt": "2026-12-08T14:23:20.178Z"
     }
   ],
   "failures": [],
