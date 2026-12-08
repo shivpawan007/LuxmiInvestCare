@@ -1,3 +1,6 @@
+
+import Script from "next/script";
+import { headers } from "next/headers";
 import type { Metadata } from "next";
 import "./globals.css";
 import { Geist } from "next/font/google";
@@ -134,11 +137,12 @@ const websiteJsonLd = {
   inLanguage: "en-IN",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
     <html lang="en-IN">
       <head>
@@ -158,7 +162,29 @@ export default function RootLayout({
 
       <body className={geist.variable}>
         <AppShell>{children}</AppShell>
+
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=AW-18317233288"
+          strategy="afterInteractive"
+          nonce={nonce}
+        />
+
+        <Script
+          id="google-ads-initialization"
+          strategy="afterInteractive"
+          nonce={nonce}
+        >
+          {`
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){window.dataLayer.push(arguments);}
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', 'AW-18317233288');
+    `}
+        </Script>
       </body>
+
+
     </html>
   );
 }
