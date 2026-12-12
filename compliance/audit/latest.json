@@ -1,8 +1,8 @@
 {
   "auditVersion": "3.0",
   "auditType": "weekly-random-compliance",
-  "generatedAt": "2026-12-11T19:31:33.069Z",
-  "commit": "560527210a968c57e27d0750bc08db46776bc961",
+  "generatedAt": "2026-12-12T18:10:18.264Z",
+  "commit": "9215bec1fdf55a79fa062ac404c0fac4c285e8aa",
   "branch": "main",
   "baseUrl": "https://www.luxmiinvestcare.com",
   "sourceFilesChecked": 115,
@@ -24,20 +24,20 @@
   ],
   "randomSample": {
     "sourceFiles": [
-      "components/calculators/SIPInputCard.tsx",
-      "components/common/PrimaryButton.tsx",
-      "app/disclosures/page.tsx",
-      "components/layout/Footer.tsx",
-      "components/calculators/SIPCalculator.tsx",
-      "components/calculators/DownloadReport.tsx",
-      "components/ui/navigation-menu.tsx",
-      "components/calculators/CalculatorCard.tsx"
+      "components/ui/accordion.tsx",
+      "lib/sip.ts",
+      "app/api/auth/me/route.ts",
+      "components/calculators/SWPCalculator.tsx",
+      "app/api/admin/leads/[id]/activities/route.ts",
+      "components/ui/textarea.tsx",
+      "components/calculators/page.tsx",
+      "app/api/admin/leads/[id]/route.ts"
     ],
     "routes": [
-      "/calculators",
-      "/calculators/lumpsum",
-      "/contact",
-      "/calculators/step-up-sip",
+      "/education",
+      "/",
+      "/privacy",
+      "/calculators/swp",
       "/about"
     ]
   },
@@ -48,7 +48,7 @@
     "mfdTagline": true,
     "distributionRemunerationDisclosure": true,
     "standardRiskWarning": true,
-    "liveRouteProbe": true,
+    "liveRouteProbe": false,
     "dependencyAudit": true
   },
   "dependencyAudit": {
@@ -91,41 +91,73 @@
     {
       "route": "/",
       "required": true,
-      "status": 200,
-      "ok": true,
-      "durationMs": 3403,
-      "findings": []
+      "status": null,
+      "ok": false,
+      "durationMs": 10053,
+      "error": "fetch failed",
+      "findings": [
+        {
+          "severity": "high",
+          "rule": "live.required-route-unreachable",
+          "route": "/",
+          "error": "fetch failed"
+        }
+      ]
     },
     {
       "route": "/about",
       "required": true,
-      "status": 200,
-      "ok": true,
-      "durationMs": 21,
-      "findings": []
+      "status": null,
+      "ok": false,
+      "durationMs": 10013,
+      "error": "fetch failed",
+      "findings": [
+        {
+          "severity": "high",
+          "rule": "live.required-route-unreachable",
+          "route": "/about",
+          "error": "fetch failed"
+        }
+      ]
     },
     {
       "route": "/services",
       "required": true,
-      "status": 200,
-      "ok": true,
-      "durationMs": 10,
-      "findings": []
+      "status": null,
+      "ok": false,
+      "durationMs": 10013,
+      "error": "fetch failed",
+      "findings": [
+        {
+          "severity": "high",
+          "rule": "live.required-route-unreachable",
+          "route": "/services",
+          "error": "fetch failed"
+        }
+      ]
     },
     {
       "route": "/calculators",
       "required": true,
-      "status": 200,
-      "ok": true,
-      "durationMs": 10,
-      "findings": []
+      "status": null,
+      "ok": false,
+      "durationMs": 10436,
+      "error": "fetch failed",
+      "findings": [
+        {
+          "severity": "high",
+          "rule": "live.required-route-unreachable",
+          "route": "/calculators",
+          "error": "fetch failed"
+        }
+      ]
     },
     {
       "route": "/calculators/sip",
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 162,
+      "durationMs": 6687,
       "findings": []
     },
     {
@@ -133,7 +165,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 195,
+      "durationMs": 211,
       "findings": []
     },
     {
@@ -141,7 +173,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 138,
+      "durationMs": 160,
       "findings": []
     },
     {
@@ -149,7 +181,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 169,
+      "durationMs": 157,
       "findings": []
     },
     {
@@ -157,7 +189,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 27,
+      "durationMs": 164,
       "findings": []
     },
     {
@@ -165,7 +197,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 18,
+      "durationMs": 183,
       "findings": []
     },
     {
@@ -173,7 +205,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 22,
+      "durationMs": 197,
       "findings": []
     },
     {
@@ -181,7 +213,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 30,
+      "durationMs": 289,
       "findings": []
     },
     {
@@ -189,7 +221,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 17,
+      "durationMs": 150,
       "findings": []
     }
   ],
@@ -203,7 +235,31 @@
         "minimatch"
       ],
       "note": "Development-tree findings are warnings unless also present in the production audit."
+    },
+    {
+      "severity": "high",
+      "rule": "live.required-route-unreachable",
+      "route": "/",
+      "error": "fetch failed"
+    },
+    {
+      "severity": "high",
+      "rule": "live.required-route-unreachable",
+      "route": "/about",
+      "error": "fetch failed"
+    },
+    {
+      "severity": "high",
+      "rule": "live.required-route-unreachable",
+      "route": "/services",
+      "error": "fetch failed"
+    },
+    {
+      "severity": "high",
+      "rule": "live.required-route-unreachable",
+      "route": "/calculators",
+      "error": "fetch failed"
     }
   ],
-  "status": "WARN"
+  "status": "FAIL"
 }
