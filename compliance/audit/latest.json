@@ -1,8 +1,8 @@
 {
   "auditVersion": "3.0",
   "auditType": "weekly-random-compliance",
-  "generatedAt": "2026-12-15T23:03:10.778Z",
-  "commit": "16be72ec8acaf6fdc88de58dcb171424e666955f",
+  "generatedAt": "2026-12-16T14:21:47.912Z",
+  "commit": "ade74e9d8e7c32e9004502998f4e7df4ecf7de6f",
   "branch": "main",
   "baseUrl": "https://www.luxmiinvestcare.com",
   "sourceFilesChecked": 115,
@@ -24,21 +24,21 @@
   ],
   "randomSample": {
     "sourceFiles": [
-      "app/education/page.tsx",
-      "components/calculators/CalculatorHero.tsx",
-      "components/layout/AppShell.tsx",
-      "components/calculators/CalculatorCTA.tsx",
-      "components/home/Hero.tsx",
-      "components/home/About.tsx",
-      "components/calculators/SIPGrowthTable.tsx",
-      "app/admin/login/page.tsx"
+      "components/ui/sheet.tsx",
+      "components/calculators/SIPForm.tsx",
+      "components/layout/AdminUserMenu.tsx",
+      "app/about/page.tsx",
+      "app/api/admin/leads/route.ts",
+      "components/common/SocialLinks.tsx",
+      "components/calculators/LumpsumBreakdown.tsx",
+      "app/manifest.ts"
     ],
     "routes": [
-      "/calculators/step-up-sip",
-      "/calculators",
+      "/disclosures",
       "/calculators/sip",
-      "/calculators/lumpsum",
-      "/contact"
+      "/investor-education",
+      "/privacy",
+      "/calculators/swp"
     ]
   },
   "checks": {
@@ -49,27 +49,27 @@
     "distributionRemunerationDisclosure": true,
     "standardRiskWarning": true,
     "liveRouteProbe": true,
-    "dependencyAudit": true
+    "dependencyAudit": null
   },
   "dependencyAudit": {
     "counts": {
       "info": 0,
       "low": 0,
-      "moderate": 0,
+      "moderate": 1,
       "high": 0,
       "critical": 0,
-      "total": 0
+      "total": 1
     },
-    "total": 0
+    "total": 1
   },
   "fullDependencyAudit": {
     "counts": {
       "info": 0,
       "low": 1,
-      "moderate": 0,
+      "moderate": 1,
       "high": 0,
       "critical": 1,
-      "total": 2
+      "total": 3
     },
     "developmentOnlyPackages": [
       {
@@ -93,7 +93,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 2550,
+      "durationMs": 2228,
       "findings": []
     },
     {
@@ -101,7 +101,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 250,
+      "durationMs": 126,
       "findings": []
     },
     {
@@ -109,7 +109,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 152,
+      "durationMs": 81,
       "findings": []
     },
     {
@@ -117,7 +117,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 144,
+      "durationMs": 100,
       "findings": []
     },
     {
@@ -125,7 +125,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 153,
+      "durationMs": 72,
       "findings": []
     },
     {
@@ -133,7 +133,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 245,
+      "durationMs": 95,
       "findings": []
     },
     {
@@ -141,7 +141,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 263,
+      "durationMs": 145,
       "findings": []
     },
     {
@@ -149,7 +149,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 172,
+      "durationMs": 144,
       "findings": []
     },
     {
@@ -157,7 +157,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 140,
+      "durationMs": 87,
       "findings": []
     },
     {
@@ -165,7 +165,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 164,
+      "durationMs": 200,
       "findings": []
     },
     {
@@ -173,7 +173,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 174,
+      "durationMs": 136,
       "findings": []
     },
     {
@@ -181,7 +181,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 146,
+      "durationMs": 87,
       "findings": []
     },
     {
@@ -189,11 +189,16 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 163,
+      "durationMs": 60,
       "findings": []
     }
   ],
   "findings": [
+    {
+      "severity": "medium",
+      "rule": "dependencies.production-moderate-vulnerabilities",
+      "file": "npm-audit-production.json"
+    },
     {
       "severity": "medium",
       "rule": "dependencies.development-only-vulnerabilities",
