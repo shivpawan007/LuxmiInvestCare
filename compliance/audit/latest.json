@@ -1,8 +1,8 @@
 {
   "auditVersion": "3.0",
   "auditType": "weekly-random-compliance",
-  "generatedAt": "2026-12-16T14:21:47.912Z",
-  "commit": "ade74e9d8e7c32e9004502998f4e7df4ecf7de6f",
+  "generatedAt": "2026-12-17T09:47:59.203Z",
+  "commit": "e439aa27eb2a8fe19f305cb6db15d5ab6bec3a77",
   "branch": "main",
   "baseUrl": "https://www.luxmiinvestcare.com",
   "sourceFilesChecked": 115,
@@ -24,21 +24,21 @@
   ],
   "randomSample": {
     "sourceFiles": [
-      "components/ui/sheet.tsx",
-      "components/calculators/SIPForm.tsx",
-      "components/layout/AdminUserMenu.tsx",
-      "app/about/page.tsx",
-      "app/api/admin/leads/route.ts",
-      "components/common/SocialLinks.tsx",
-      "components/calculators/LumpsumBreakdown.tsx",
-      "app/manifest.ts"
+      "components/calculators/SIPPieChart.tsx",
+      "components/ui/avatar.tsx",
+      "components/calculators/SIPInputCard.tsx",
+      "components/common/InvestorEducationDisclaimer.tsx",
+      "components/home/CTA.tsx",
+      "components/compliance/MutualFundRiskWarning.tsx",
+      "components/ui/accordion.tsx",
+      "app/admin/leads/[id]/page.tsx"
     ],
     "routes": [
+      "/calculators/swp",
+      "/about",
+      "/contact",
       "/disclosures",
-      "/calculators/sip",
-      "/investor-education",
-      "/privacy",
-      "/calculators/swp"
+      "/calculators/sip"
     ]
   },
   "checks": {
@@ -48,7 +48,7 @@
     "mfdTagline": true,
     "distributionRemunerationDisclosure": true,
     "standardRiskWarning": true,
-    "liveRouteProbe": true,
+    "liveRouteProbe": false,
     "dependencyAudit": null
   },
   "dependencyAudit": {
@@ -91,25 +91,41 @@
     {
       "route": "/",
       "required": true,
-      "status": 200,
-      "ok": true,
-      "durationMs": 2228,
-      "findings": []
+      "status": null,
+      "ok": false,
+      "durationMs": 9226,
+      "error": "fetch failed",
+      "findings": [
+        {
+          "severity": "high",
+          "rule": "live.required-route-unreachable",
+          "route": "/",
+          "error": "fetch failed"
+        }
+      ]
     },
     {
       "route": "/about",
       "required": true,
-      "status": 200,
-      "ok": true,
-      "durationMs": 126,
-      "findings": []
+      "status": null,
+      "ok": false,
+      "durationMs": 5362,
+      "error": "fetch failed",
+      "findings": [
+        {
+          "severity": "high",
+          "rule": "live.required-route-unreachable",
+          "route": "/about",
+          "error": "fetch failed"
+        }
+      ]
     },
     {
       "route": "/services",
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 81,
+      "durationMs": 3927,
       "findings": []
     },
     {
@@ -117,7 +133,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 100,
+      "durationMs": 176,
       "findings": []
     },
     {
@@ -125,7 +141,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 72,
+      "durationMs": 156,
       "findings": []
     },
     {
@@ -133,7 +149,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 95,
+      "durationMs": 102,
       "findings": []
     },
     {
@@ -141,7 +157,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 145,
+      "durationMs": 174,
       "findings": []
     },
     {
@@ -149,7 +165,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 144,
+      "durationMs": 118,
       "findings": []
     },
     {
@@ -157,7 +173,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 87,
+      "durationMs": 172,
       "findings": []
     },
     {
@@ -165,7 +181,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 200,
+      "durationMs": 97,
       "findings": []
     },
     {
@@ -173,7 +189,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 136,
+      "durationMs": 137,
       "findings": []
     },
     {
@@ -181,7 +197,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 87,
+      "durationMs": 142,
       "findings": []
     },
     {
@@ -189,7 +205,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 60,
+      "durationMs": 123,
       "findings": []
     }
   ],
@@ -208,7 +224,19 @@
         "minimatch"
       ],
       "note": "Development-tree findings are warnings unless also present in the production audit."
+    },
+    {
+      "severity": "high",
+      "rule": "live.required-route-unreachable",
+      "route": "/",
+      "error": "fetch failed"
+    },
+    {
+      "severity": "high",
+      "rule": "live.required-route-unreachable",
+      "route": "/about",
+      "error": "fetch failed"
     }
   ],
-  "status": "WARN"
+  "status": "FAIL"
 }
