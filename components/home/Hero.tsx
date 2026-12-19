@@ -8,7 +8,7 @@ export default function Hero() {
     return (
         <section
             id="home"
-            className="section bg-soft overflow-hidden"
+            className="section bg-soft overflow-hidden pt-36 lg:pt-44"
         >
             <div className="container-custom">
 
@@ -59,7 +59,7 @@ export default function Hero() {
                                     window.location.href = "/contact";
                                 }}
                             >
-                                Get Started
+                                Book a consultation
                                 <ArrowRight className="ml-2 h-5 w-5" />
                             </Button>
 

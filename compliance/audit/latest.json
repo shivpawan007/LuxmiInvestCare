@@ -1,0 +1,204 @@
+{
+  "auditVersion": "2.1",
+  "auditType": "weekly-random-compliance",
+  "generatedAt": "2026-12-19T10:25:07.078Z",
+  "commit": "b956d7c58b0bbb085dc0a0a29656265cfe970729",
+  "branch": "compliance-v1.1-hardening",
+  "baseUrl": "https://luxmiinvestcare.com",
+  "sourceFilesChecked": 128,
+  "publicRoutesDiscovered": 15,
+  "requiredRoutes": [
+    "/",
+    "/privacy",
+    "/disclosures",
+    "/services"
+  ],
+  "randomSample": {
+    "sourceFiles": [
+      "app/contact/page.tsx",
+      "components/ui/card.tsx",
+      "components/home/Services.tsx",
+      "components/calculators/sharing/reportShare.ts",
+      "components/calculators/SIPBreakdown.tsx",
+      "components/calculators/LumpsumInsights.tsx",
+      "components/layout/MobileMenu.tsx",
+      "components/ui/accordion.tsx"
+    ],
+    "routes": [
+      "/services",
+      "/investor-education",
+      "/calculators/education",
+      "/education",
+      "/privacy"
+    ]
+  },
+  "checks": {
+    "forbiddenPromotionalLanguage": true,
+    "mfdIdentity": true,
+    "arn365140": true,
+    "standardRiskWarning": true,
+    "liveRouteProbe": false,
+    "dependencyAudit": false
+  },
+  "dependencyAudit": {
+    "counts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 12,
+      "high": 10,
+      "critical": 3,
+      "total": 25
+    },
+    "total": 50
+  },
+  "routeResults": [
+    {
+      "route": "/",
+      "required": true,
+      "status": null,
+      "ok": false,
+      "durationMs": 10059,
+      "error": "fetch failed",
+      "findings": [
+        {
+          "severity": "high",
+          "rule": "live.required-route-unreachable",
+          "route": "/",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    {
+      "route": "/privacy",
+      "required": true,
+      "status": null,
+      "ok": false,
+      "durationMs": 10012,
+      "error": "fetch failed",
+      "findings": [
+        {
+          "severity": "high",
+          "rule": "live.required-route-unreachable",
+          "route": "/privacy",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    {
+      "route": "/disclosures",
+      "required": true,
+      "status": null,
+      "ok": false,
+      "durationMs": 10013,
+      "error": "fetch failed",
+      "findings": [
+        {
+          "severity": "high",
+          "rule": "live.required-route-unreachable",
+          "route": "/disclosures",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    {
+      "route": "/services",
+      "required": true,
+      "status": null,
+      "ok": false,
+      "durationMs": 10430,
+      "error": "fetch failed",
+      "findings": [
+        {
+          "severity": "high",
+          "rule": "live.required-route-unreachable",
+          "route": "/services",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    {
+      "route": "/investor-education",
+      "required": false,
+      "status": null,
+      "ok": false,
+      "durationMs": 10495,
+      "error": "fetch failed",
+      "findings": [
+        {
+          "severity": "medium",
+          "rule": "live.probe-unreachable",
+          "route": "/investor-education",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    {
+      "route": "/calculators/education",
+      "required": false,
+      "status": null,
+      "ok": false,
+      "durationMs": 14637,
+      "error": "fetch failed",
+      "findings": [
+        {
+          "severity": "medium",
+          "rule": "live.probe-unreachable",
+          "route": "/calculators/education",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    {
+      "route": "/education",
+      "required": false,
+      "status": 200,
+      "ok": true,
+      "durationMs": 746,
+      "findings": []
+    }
+  ],
+  "findings": [
+    {
+      "severity": "critical",
+      "rule": "dependencies.high-or-critical-vulnerabilities",
+      "file": "npm-audit.json"
+    },
+    {
+      "severity": "high",
+      "rule": "live.required-route-unreachable",
+      "route": "/",
+      "error": "fetch failed"
+    },
+    {
+      "severity": "high",
+      "rule": "live.required-route-unreachable",
+      "route": "/privacy",
+      "error": "fetch failed"
+    },
+    {
+      "severity": "high",
+      "rule": "live.required-route-unreachable",
+      "route": "/disclosures",
+      "error": "fetch failed"
+    },
+    {
+      "severity": "high",
+      "rule": "live.required-route-unreachable",
+      "route": "/services",
+      "error": "fetch failed"
+    },
+    {
+      "severity": "medium",
+      "rule": "live.probe-unreachable",
+      "route": "/investor-education",
+      "error": "fetch failed"
+    },
+    {
+      "severity": "medium",
+      "rule": "live.probe-unreachable",
+      "route": "/calculators/education",
+      "error": "fetch failed"
+    }
+  ],
+  "status": "FAIL"
+}

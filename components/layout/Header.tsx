@@ -44,7 +44,7 @@ export default function Header() {
                         href="/contact"
                         className="rounded-lg bg-green-700 px-5 py-3 font-semibold text-white shadow-sm transition hover:bg-green-800"
                     >
-                        Get Started
+                        Book a consultation
                     </Link>
                 </nav>
 
@@ -78,7 +78,7 @@ export default function Header() {
                             onClick={closeMenu}
                             className="mt-3 rounded-lg bg-green-700 px-5 py-3 text-center text-sm font-semibold text-white shadow-sm transition hover:bg-green-800"
                         >
-                            Get Started
+                            Book a consultation
                         </Link>
                     </nav>
                 </div>

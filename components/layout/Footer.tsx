@@ -18,15 +18,17 @@ const quickLinks = [
     { label: "Home", href: "/" },
     { label: "About", href: "/#about" },
     { label: "Services", href: "/services" },
-    { label: "Investor Education", href: "/investor-education" },
+    { label: "Investment Calculators", href: "/calculators" },
+  { label: "Investor Education", href: "/investor-education" },
+  { label: "Book a consultation", href: "https://wa.me/919650060044?text=Hello%20Luxmi%20InvestCare%2C%20I%20would%20like%20to%20book%20a%20consultation." },
     { label: "Contact", href: "/contact" },
+    { label: "Privacy Policy", href: "/privacy" },
+    { label: "Regulatory Disclosures", href: "/disclosures" },
 ];
 
 const services = [
     "Mutual Funds",
     "SIP Investments",
-    "Insurance Information",
-    "Health Insurance Information",
     "Investor Education",
     "Investor Support",
 ];
@@ -201,7 +203,7 @@ export default function Footer() {
                 <div className="mt-16 border-t border-slate-800 pt-10">
 
                     <p className="text-center text-sm leading-7 text-slate-400">
-                        Mutual Fund investments are subject to market risks, read all scheme related documents carefully.
+                        Mutual Fund investments are subject to market risks, read all scheme related documents carefully. This communication is for investor education and awareness only and not intended to influence any investment decision. Office hours: Open all days, 8 AM - 8 PM.
                         The information provided on this website is intended for investor education and general information purposes.
                     </p>
 
