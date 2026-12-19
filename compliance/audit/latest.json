@@ -1,8 +1,8 @@
 {
   "auditVersion": "2.1",
   "auditType": "weekly-random-compliance",
-  "generatedAt": "2026-12-19T10:13:57.677Z",
-  "commit": "abf39a092ee0a431e071c0eacb3ba9698e375e56",
+  "generatedAt": "2026-12-19T10:25:07.078Z",
+  "commit": "b956d7c58b0bbb085dc0a0a29656265cfe970729",
   "branch": "compliance-v1.1-hardening",
   "baseUrl": "https://luxmiinvestcare.com",
   "sourceFilesChecked": 128,
@@ -15,21 +15,21 @@
   ],
   "randomSample": {
     "sourceFiles": [
-      "app/admin/compliance/page.tsx",
-      "components/calculators/ChildEducationPlanner.tsx",
-      "app/calculators/page.tsx",
-      "components/calculators/sharing/ReportShareDialog.tsx",
-      "lib/session.ts",
+      "app/contact/page.tsx",
+      "components/ui/card.tsx",
+      "components/home/Services.tsx",
       "components/calculators/sharing/reportShare.ts",
-      "app/api/auth/change-password/route.ts",
-      "components/layout/Header.tsx"
+      "components/calculators/SIPBreakdown.tsx",
+      "components/calculators/LumpsumInsights.tsx",
+      "components/layout/MobileMenu.tsx",
+      "components/ui/accordion.tsx"
     ],
     "routes": [
-      "/disclosures",
-      "/calculators/step-up-sip",
-      "/calculators/sip",
-      "/calculators/swp",
-      "/calculators/lumpsum"
+      "/services",
+      "/investor-education",
+      "/calculators/education",
+      "/education",
+      "/privacy"
     ]
   },
   "checks": {
@@ -57,7 +57,7 @@
       "required": true,
       "status": null,
       "ok": false,
-      "durationMs": 10049,
+      "durationMs": 10059,
       "error": "fetch failed",
       "findings": [
         {
@@ -73,7 +73,7 @@
       "required": true,
       "status": null,
       "ok": false,
-      "durationMs": 10013,
+      "durationMs": 10012,
       "error": "fetch failed",
       "findings": [
         {
@@ -89,7 +89,7 @@
       "required": true,
       "status": null,
       "ok": false,
-      "durationMs": 10460,
+      "durationMs": 10013,
       "error": "fetch failed",
       "findings": [
         {
@@ -103,41 +103,57 @@
     {
       "route": "/services",
       "required": true,
-      "status": 200,
-      "ok": true,
-      "durationMs": 15064,
-      "findings": []
+      "status": null,
+      "ok": false,
+      "durationMs": 10430,
+      "error": "fetch failed",
+      "findings": [
+        {
+          "severity": "high",
+          "rule": "live.required-route-unreachable",
+          "route": "/services",
+          "error": "fetch failed"
+        }
+      ]
     },
     {
-      "route": "/calculators/step-up-sip",
+      "route": "/investor-education",
+      "required": false,
+      "status": null,
+      "ok": false,
+      "durationMs": 10495,
+      "error": "fetch failed",
+      "findings": [
+        {
+          "severity": "medium",
+          "rule": "live.probe-unreachable",
+          "route": "/investor-education",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    {
+      "route": "/calculators/education",
+      "required": false,
+      "status": null,
+      "ok": false,
+      "durationMs": 14637,
+      "error": "fetch failed",
+      "findings": [
+        {
+          "severity": "medium",
+          "rule": "live.probe-unreachable",
+          "route": "/calculators/education",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    {
+      "route": "/education",
       "required": false,
       "status": 200,
       "ok": true,
-      "durationMs": 232,
-      "findings": []
-    },
-    {
-      "route": "/calculators/sip",
-      "required": false,
-      "status": 200,
-      "ok": true,
-      "durationMs": 146,
-      "findings": []
-    },
-    {
-      "route": "/calculators/swp",
-      "required": false,
-      "status": 200,
-      "ok": true,
-      "durationMs": 170,
-      "findings": []
-    },
-    {
-      "route": "/calculators/lumpsum",
-      "required": false,
-      "status": 200,
-      "ok": true,
-      "durationMs": 157,
+      "durationMs": 746,
       "findings": []
     }
   ],
@@ -163,6 +179,24 @@
       "severity": "high",
       "rule": "live.required-route-unreachable",
       "route": "/disclosures",
+      "error": "fetch failed"
+    },
+    {
+      "severity": "high",
+      "rule": "live.required-route-unreachable",
+      "route": "/services",
+      "error": "fetch failed"
+    },
+    {
+      "severity": "medium",
+      "rule": "live.probe-unreachable",
+      "route": "/investor-education",
+      "error": "fetch failed"
+    },
+    {
+      "severity": "medium",
+      "rule": "live.probe-unreachable",
+      "route": "/calculators/education",
       "error": "fetch failed"
     }
   ],
