@@ -158,9 +158,9 @@ export default function Contact() {
                                         </h4>
 
                                         <p className="text-slate-600">
-                                            Monday – Saturday
+                                            Open all days
                                             <br />
-                                            9:30 AM – 6:30 PM
+                                            8 AM - 8 PM
                                         </p>
                                     </div>
                                 </div>

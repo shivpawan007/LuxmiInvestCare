@@ -158,7 +158,7 @@ export default function RootLayout({
 
       <body className={geist.variable}>
         <AppShell>{children}</AppShell>
-      </body>
+      <link rel="stylesheet" href="/assistant.css" /><script src="/assistant-config.js" defer></script><script src="/assistant.js" defer></script></body>
     </html>
   );
 }

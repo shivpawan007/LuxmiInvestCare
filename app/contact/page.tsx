@@ -28,8 +28,8 @@ const CONTACT = {
         "Faridabad – 121005",
     ],
     hours: [
-        "Monday – Saturday",
-        "9:30 AM – 6:30 PM",
+        "Open all days",
+        "8 AM - 8 PM",
     ],
     arn: "ARN: 365140",
 };
@@ -141,9 +141,10 @@ export default function ContactPage() {
             await response.json();
 
         if (!response.ok) {
-            setError(
+            const fallbackEnquiry = "Hello Luxmi InvestCare, I am " + name + ". My mobile number is " + cleanMobile + ". Email: " + email + ". Message: " + message; window.open(CONTACT.whatsapp + "?text=" + encodeURIComponent(fallbackEnquiry), "_blank", "noopener,noreferrer");
+        setError(
                 data.error ||
-                    "Unable to submit your enquiry. Please try again.",
+                    "We could not save your enquiry, so WhatsApp has been opened with your enquiry pre-filled. Please press send there, or contact us on +91 9650060044.",
             );
             return;
         }
@@ -184,8 +185,9 @@ ${message.trim()}
             submitError,
         );
 
+        const fallbackEnquiry = "Hello Luxmi InvestCare, I am " + name + ". My mobile number is " + cleanMobile + ". Email: " + email + ". Message: " + message; window.open(CONTACT.whatsapp + "?text=" + encodeURIComponent(fallbackEnquiry), "_blank", "noopener,noreferrer");
         setError(
-            "Unable to submit your enquiry. Please try again.",
+            "We could not save your enquiry, so WhatsApp has been opened with your enquiry pre-filled. Please press send there, or contact us on +91 9650060044.",
         );
     }
 }

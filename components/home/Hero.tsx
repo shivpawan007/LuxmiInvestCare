@@ -13,7 +13,7 @@ export default function Hero() {
     return (
         <section
             id="home"
-            className="section bg-soft overflow-hidden"
+            className="section bg-soft overflow-hidden pt-36 lg:pt-44"
         >
             <div className="container-custom">
                 <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
@@ -61,7 +61,7 @@ export default function Hero() {
                                 className="btn-primary"
                                 onClick={() => router.push("/contact")}
                             >
-                                Get Started
+                                Book a consultation
                                 <ArrowRight className="ml-2 h-5 w-5" />
                             </Button>
 
