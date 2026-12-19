@@ -125,7 +125,7 @@ export default function SIPCalculator() {
 
                         <SIPSummaryCard
                             title="Total Investment"
-                            value={result.investedAmount}
+                            value={formatCurrency(result.investedAmount)}
                             subtitle="Total amount invested through your monthly SIP contributions."
                             icon={<Wallet size={22} />}
                         />
