@@ -1,8 +1,8 @@
 {
   "auditVersion": "2.1",
   "auditType": "weekly-random-compliance",
-  "generatedAt": "2026-10-11T16:59:25.433Z",
-  "commit": "fd384cdb1f483599feab2dc8b042e36b275d7e76",
+  "generatedAt": "2026-12-19T10:13:57.677Z",
+  "commit": "abf39a092ee0a431e071c0eacb3ba9698e375e56",
   "branch": "compliance-v1.1-hardening",
   "baseUrl": "https://luxmiinvestcare.com",
   "sourceFilesChecked": 128,
@@ -15,21 +15,21 @@
   ],
   "randomSample": {
     "sourceFiles": [
-      "components/common/PrimaryButton.tsx",
-      "components/ui/input.tsx",
-      "app/calculators/lumpsum/page.tsx",
-      "components/ui/card.tsx",
-      "app/robots.ts",
-      "components/calculators/ChildEducationInputs.tsx",
-      "app/about/page.tsx",
-      "components/calculators/LumpsumGrowthTable.tsx"
+      "app/admin/compliance/page.tsx",
+      "components/calculators/ChildEducationPlanner.tsx",
+      "app/calculators/page.tsx",
+      "components/calculators/sharing/ReportShareDialog.tsx",
+      "lib/session.ts",
+      "components/calculators/sharing/reportShare.ts",
+      "app/api/auth/change-password/route.ts",
+      "components/layout/Header.tsx"
     ],
     "routes": [
-      "/calculators/lumpsum",
-      "/calculators",
-      "/services",
+      "/disclosures",
+      "/calculators/step-up-sip",
+      "/calculators/sip",
       "/calculators/swp",
-      "/"
+      "/calculators/lumpsum"
     ]
   },
   "checks": {
@@ -37,67 +37,91 @@
     "mfdIdentity": true,
     "arn365140": true,
     "standardRiskWarning": true,
-    "liveRouteProbe": true,
+    "liveRouteProbe": false,
     "dependencyAudit": false
   },
   "dependencyAudit": {
     "counts": {
       "info": 0,
-      "low": 1,
-      "moderate": 2,
-      "high": 12,
-      "critical": 1,
-      "total": 16
+      "low": 0,
+      "moderate": 12,
+      "high": 10,
+      "critical": 3,
+      "total": 25
     },
-    "total": 32
+    "total": 50
   },
   "routeResults": [
     {
       "route": "/",
       "required": true,
-      "status": 200,
-      "ok": true,
-      "durationMs": 1085,
-      "findings": []
+      "status": null,
+      "ok": false,
+      "durationMs": 10049,
+      "error": "fetch failed",
+      "findings": [
+        {
+          "severity": "high",
+          "rule": "live.required-route-unreachable",
+          "route": "/",
+          "error": "fetch failed"
+        }
+      ]
     },
     {
       "route": "/privacy",
       "required": true,
-      "status": 200,
-      "ok": true,
-      "durationMs": 205,
-      "findings": []
+      "status": null,
+      "ok": false,
+      "durationMs": 10013,
+      "error": "fetch failed",
+      "findings": [
+        {
+          "severity": "high",
+          "rule": "live.required-route-unreachable",
+          "route": "/privacy",
+          "error": "fetch failed"
+        }
+      ]
     },
     {
       "route": "/disclosures",
       "required": true,
-      "status": 200,
-      "ok": true,
-      "durationMs": 209,
-      "findings": []
+      "status": null,
+      "ok": false,
+      "durationMs": 10460,
+      "error": "fetch failed",
+      "findings": [
+        {
+          "severity": "high",
+          "rule": "live.required-route-unreachable",
+          "route": "/disclosures",
+          "error": "fetch failed"
+        }
+      ]
     },
     {
       "route": "/services",
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 214,
+      "durationMs": 15064,
       "findings": []
     },
     {
-      "route": "/calculators/lumpsum",
+      "route": "/calculators/step-up-sip",
       "required": false,
       "status": 200,
       "ok": true,
-      "durationMs": 203,
+      "durationMs": 232,
       "findings": []
     },
     {
-      "route": "/calculators",
+      "route": "/calculators/sip",
       "required": false,
       "status": 200,
       "ok": true,
-      "durationMs": 202,
+      "durationMs": 146,
       "findings": []
     },
     {
@@ -105,7 +129,15 @@
       "required": false,
       "status": 200,
       "ok": true,
-      "durationMs": 201,
+      "durationMs": 170,
+      "findings": []
+    },
+    {
+      "route": "/calculators/lumpsum",
+      "required": false,
+      "status": 200,
+      "ok": true,
+      "durationMs": 157,
       "findings": []
     }
   ],
@@ -114,6 +146,24 @@
       "severity": "critical",
       "rule": "dependencies.high-or-critical-vulnerabilities",
       "file": "npm-audit.json"
+    },
+    {
+      "severity": "high",
+      "rule": "live.required-route-unreachable",
+      "route": "/",
+      "error": "fetch failed"
+    },
+    {
+      "severity": "high",
+      "rule": "live.required-route-unreachable",
+      "route": "/privacy",
+      "error": "fetch failed"
+    },
+    {
+      "severity": "high",
+      "rule": "live.required-route-unreachable",
+      "route": "/disclosures",
+      "error": "fetch failed"
     }
   ],
   "status": "FAIL"
