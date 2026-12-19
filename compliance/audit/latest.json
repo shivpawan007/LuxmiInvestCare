@@ -1,8 +1,8 @@
 {
   "auditVersion": "3.0",
   "auditType": "weekly-random-compliance",
-  "generatedAt": "2026-12-18T09:35:48.985Z",
-  "commit": "f909c06858e65f4d885ab986ebb0bcd51b094bbc",
+  "generatedAt": "2026-12-19T09:11:59.080Z",
+  "commit": "3dd1ef31871122c8737d8563e0c5c9f67199666d",
   "branch": "main",
   "baseUrl": "https://www.luxmiinvestcare.com",
   "sourceFilesChecked": 115,
@@ -24,21 +24,21 @@
   ],
   "randomSample": {
     "sourceFiles": [
-      "app/calculators/lumpsum/page.tsx",
-      "app/loading.tsx",
-      "lib/utils.ts",
-      "components/layout/Footer.tsx",
-      "components/calculators/CalculatorInput.tsx",
-      "components/common/ScrollToTop.tsx",
-      "components/calculators/LumpsumInsights.tsx",
-      "components/ui/SectionHeading.tsx"
+      "components/home/Contact.tsx",
+      "app/calculators/page.tsx",
+      "components/calculators/CalculatorResultCard.tsx",
+      "components/common/SocialLinks.tsx",
+      "components/common/StatCard.tsx",
+      "lib/sip.ts",
+      "lib/db.ts",
+      "lib/session.ts"
     ],
     "routes": [
       "/services",
-      "/education",
+      "/",
+      "/contact",
       "/calculators",
-      "/investor-education",
-      "/contact"
+      "/education"
     ]
   },
   "checks": {
@@ -93,7 +93,7 @@
       "required": true,
       "status": null,
       "ok": false,
-      "durationMs": 10060,
+      "durationMs": 10063,
       "error": "fetch failed",
       "findings": [
         {
@@ -107,194 +107,98 @@
     {
       "route": "/about",
       "required": true,
-      "status": null,
-      "ok": false,
-      "durationMs": 9213,
-      "error": "fetch failed",
-      "findings": [
-        {
-          "severity": "high",
-          "rule": "live.required-route-unreachable",
-          "route": "/about",
-          "error": "fetch failed"
-        }
-      ]
+      "status": 200,
+      "ok": true,
+      "durationMs": 3228,
+      "findings": []
     },
     {
       "route": "/services",
       "required": true,
-      "status": null,
-      "ok": false,
-      "durationMs": 7580,
-      "error": "fetch failed",
-      "findings": [
-        {
-          "severity": "high",
-          "rule": "live.required-route-unreachable",
-          "route": "/services",
-          "error": "fetch failed"
-        }
-      ]
+      "status": 200,
+      "ok": true,
+      "durationMs": 119,
+      "findings": []
     },
     {
       "route": "/calculators",
       "required": true,
-      "status": null,
-      "ok": false,
-      "durationMs": 7900,
-      "error": "fetch failed",
-      "findings": [
-        {
-          "severity": "high",
-          "rule": "live.required-route-unreachable",
-          "route": "/calculators",
-          "error": "fetch failed"
-        }
-      ]
+      "status": 200,
+      "ok": true,
+      "durationMs": 129,
+      "findings": []
     },
     {
       "route": "/calculators/sip",
       "required": true,
-      "status": null,
-      "ok": false,
-      "durationMs": 8093,
-      "error": "fetch failed",
-      "findings": [
-        {
-          "severity": "high",
-          "rule": "live.required-route-unreachable",
-          "route": "/calculators/sip",
-          "error": "fetch failed"
-        }
-      ]
+      "status": 200,
+      "ok": true,
+      "durationMs": 128,
+      "findings": []
     },
     {
       "route": "/calculators/lumpsum",
       "required": true,
-      "status": null,
-      "ok": false,
-      "durationMs": 8330,
-      "error": "fetch failed",
-      "findings": [
-        {
-          "severity": "high",
-          "rule": "live.required-route-unreachable",
-          "route": "/calculators/lumpsum",
-          "error": "fetch failed"
-        }
-      ]
+      "status": 200,
+      "ok": true,
+      "durationMs": 133,
+      "findings": []
     },
     {
       "route": "/calculators/swp",
       "required": true,
-      "status": null,
-      "ok": false,
-      "durationMs": 8958,
-      "error": "fetch failed",
-      "findings": [
-        {
-          "severity": "high",
-          "rule": "live.required-route-unreachable",
-          "route": "/calculators/swp",
-          "error": "fetch failed"
-        }
-      ]
+      "status": 200,
+      "ok": true,
+      "durationMs": 140,
+      "findings": []
     },
     {
       "route": "/calculators/step-up-sip",
       "required": true,
-      "status": null,
-      "ok": false,
-      "durationMs": 3813,
-      "error": "fetch failed",
-      "findings": [
-        {
-          "severity": "high",
-          "rule": "live.required-route-unreachable",
-          "route": "/calculators/step-up-sip",
-          "error": "fetch failed"
-        }
-      ]
+      "status": 200,
+      "ok": true,
+      "durationMs": 147,
+      "findings": []
     },
     {
       "route": "/education",
       "required": true,
-      "status": null,
-      "ok": false,
-      "durationMs": 3734,
-      "error": "fetch failed",
-      "findings": [
-        {
-          "severity": "high",
-          "rule": "live.required-route-unreachable",
-          "route": "/education",
-          "error": "fetch failed"
-        }
-      ]
+      "status": 200,
+      "ok": true,
+      "durationMs": 124,
+      "findings": []
     },
     {
       "route": "/investor-education",
       "required": true,
-      "status": null,
-      "ok": false,
-      "durationMs": 7748,
-      "error": "fetch failed",
-      "findings": [
-        {
-          "severity": "high",
-          "rule": "live.required-route-unreachable",
-          "route": "/investor-education",
-          "error": "fetch failed"
-        }
-      ]
+      "status": 200,
+      "ok": true,
+      "durationMs": 124,
+      "findings": []
     },
     {
       "route": "/contact",
       "required": true,
-      "status": null,
-      "ok": false,
-      "durationMs": 9787,
-      "error": "fetch failed",
-      "findings": [
-        {
-          "severity": "high",
-          "rule": "live.required-route-unreachable",
-          "route": "/contact",
-          "error": "fetch failed"
-        }
-      ]
+      "status": 200,
+      "ok": true,
+      "durationMs": 147,
+      "findings": []
     },
     {
       "route": "/privacy",
       "required": true,
-      "status": null,
-      "ok": false,
-      "durationMs": 8442,
-      "error": "fetch failed",
-      "findings": [
-        {
-          "severity": "high",
-          "rule": "live.required-route-unreachable",
-          "route": "/privacy",
-          "error": "fetch failed"
-        }
-      ]
+      "status": 200,
+      "ok": true,
+      "durationMs": 158,
+      "findings": []
     },
     {
       "route": "/disclosures",
       "required": true,
-      "status": null,
-      "ok": false,
-      "durationMs": 7825,
-      "error": "fetch failed",
-      "findings": [
-        {
-          "severity": "high",
-          "rule": "live.required-route-unreachable",
-          "route": "/disclosures",
-          "error": "fetch failed"
-        }
-      ]
+      "status": 200,
+      "ok": true,
+      "durationMs": 134,
+      "findings": []
     }
   ],
   "findings": [
@@ -317,78 +221,6 @@
       "severity": "high",
       "rule": "live.required-route-unreachable",
       "route": "/",
-      "error": "fetch failed"
-    },
-    {
-      "severity": "high",
-      "rule": "live.required-route-unreachable",
-      "route": "/about",
-      "error": "fetch failed"
-    },
-    {
-      "severity": "high",
-      "rule": "live.required-route-unreachable",
-      "route": "/services",
-      "error": "fetch failed"
-    },
-    {
-      "severity": "high",
-      "rule": "live.required-route-unreachable",
-      "route": "/calculators",
-      "error": "fetch failed"
-    },
-    {
-      "severity": "high",
-      "rule": "live.required-route-unreachable",
-      "route": "/calculators/sip",
-      "error": "fetch failed"
-    },
-    {
-      "severity": "high",
-      "rule": "live.required-route-unreachable",
-      "route": "/calculators/lumpsum",
-      "error": "fetch failed"
-    },
-    {
-      "severity": "high",
-      "rule": "live.required-route-unreachable",
-      "route": "/calculators/swp",
-      "error": "fetch failed"
-    },
-    {
-      "severity": "high",
-      "rule": "live.required-route-unreachable",
-      "route": "/calculators/step-up-sip",
-      "error": "fetch failed"
-    },
-    {
-      "severity": "high",
-      "rule": "live.required-route-unreachable",
-      "route": "/education",
-      "error": "fetch failed"
-    },
-    {
-      "severity": "high",
-      "rule": "live.required-route-unreachable",
-      "route": "/investor-education",
-      "error": "fetch failed"
-    },
-    {
-      "severity": "high",
-      "rule": "live.required-route-unreachable",
-      "route": "/contact",
-      "error": "fetch failed"
-    },
-    {
-      "severity": "high",
-      "rule": "live.required-route-unreachable",
-      "route": "/privacy",
-      "error": "fetch failed"
-    },
-    {
-      "severity": "high",
-      "rule": "live.required-route-unreachable",
-      "route": "/disclosures",
       "error": "fetch failed"
     }
   ],
