@@ -1,8 +1,8 @@
 {
   "auditVersion": "3.0",
   "auditType": "weekly-random-compliance",
-  "generatedAt": "2026-12-21T10:32:29.138Z",
-  "commit": "0f78af94d31e6ffc37a8a175570a8d4021ace2e4",
+  "generatedAt": "2026-12-21T12:52:41.089Z",
+  "commit": "6d1a12863332e14d0c375a89a1b8797cf44c0586",
   "branch": "main",
   "baseUrl": "https://www.luxmiinvestcare.com",
   "sourceFilesChecked": 115,
@@ -24,21 +24,21 @@
   ],
   "randomSample": {
     "sourceFiles": [
-      "lib/lumpsum.ts",
-      "components/calculators/CalculatorHistory.tsx",
-      "components/calculators/CalculatorShare.tsx",
-      "components/compliance/MutualFundRiskWarning.tsx",
-      "app/admin/users/page.tsx",
-      "components/calculators/CalculatorCompare.tsx",
-      "app/metadata.ts",
-      "components/calculators/sharing/reportShare.ts"
+      "app/investor-education/page.tsx",
+      "components/layout/AppShell.tsx",
+      "components/layout/Footer.tsx",
+      "components/calculators/StepUpSIPCalculator.tsx",
+      "components/ui/Button.tsx",
+      "components/ui/badge.tsx",
+      "lib/auth.ts",
+      "components/calculators/SIPInputCard.tsx"
     ],
     "routes": [
-      "/contact",
+      "/calculators",
+      "/calculators/step-up-sip",
       "/about",
-      "/investor-education",
-      "/calculators/swp",
-      "/calculators/sip"
+      "/calculators/sip",
+      "/disclosures"
     ]
   },
   "checks": {
@@ -49,43 +49,30 @@
     "distributionRemunerationDisclosure": true,
     "standardRiskWarning": true,
     "liveRouteProbe": false,
-    "dependencyAudit": null
+    "dependencyAudit": true
   },
   "dependencyAudit": {
     "counts": {
       "info": 0,
       "low": 0,
-      "moderate": 1,
+      "moderate": 0,
       "high": 0,
       "critical": 0,
-      "total": 1
+      "total": 0
     },
-    "total": 1
+    "total": 0
   },
   "fullDependencyAudit": {
     "counts": {
       "info": 0,
-      "low": 1,
-      "moderate": 1,
+      "low": 0,
+      "moderate": 0,
       "high": 0,
-      "critical": 1,
-      "total": 3
+      "critical": 0,
+      "total": 0
     },
-    "developmentOnlyPackages": [
-      {
-        "name": "cross-spawn",
-        "severity": "critical",
-        "range": "7.0.0 - 7.1.0",
-        "fixAvailable": true
-      },
-      {
-        "name": "minimatch",
-        "severity": "low",
-        "range": "11.0.6 - 11.0.9",
-        "fixAvailable": true
-      }
-    ],
-    "developmentOnlyPackageCount": 2
+    "developmentOnlyPackages": [],
+    "developmentOnlyPackageCount": 0
   },
   "routeResults": [
     {
@@ -93,7 +80,7 @@
       "required": true,
       "status": null,
       "ok": false,
-      "durationMs": 10064,
+      "durationMs": 10494,
       "error": "fetch failed",
       "findings": [
         {
@@ -102,139 +89,123 @@
           "route": "/",
           "error": "fetch failed"
         }
-      ]
+      ],
+      "attempts": 3
     },
     {
       "route": "/about",
       "required": true,
-      "status": null,
-      "ok": false,
-      "durationMs": 10013,
-      "error": "fetch failed",
-      "findings": [
-        {
-          "severity": "high",
-          "rule": "live.required-route-unreachable",
-          "route": "/about",
-          "error": "fetch failed"
-        }
-      ]
+      "status": 200,
+      "ok": true,
+      "durationMs": 7899,
+      "findings": [],
+      "attempts": 1
     },
     {
       "route": "/services",
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 7628,
-      "findings": []
+      "durationMs": 83,
+      "findings": [],
+      "attempts": 1
     },
     {
       "route": "/calculators",
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 163,
-      "findings": []
+      "durationMs": 120,
+      "findings": [],
+      "attempts": 1
     },
     {
       "route": "/calculators/sip",
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 143,
-      "findings": []
+      "durationMs": 106,
+      "findings": [],
+      "attempts": 1
     },
     {
       "route": "/calculators/lumpsum",
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 158,
-      "findings": []
+      "durationMs": 138,
+      "findings": [],
+      "attempts": 1
     },
     {
       "route": "/calculators/swp",
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 144,
-      "findings": []
+      "durationMs": 149,
+      "findings": [],
+      "attempts": 1
     },
     {
       "route": "/calculators/step-up-sip",
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 149,
-      "findings": []
+      "durationMs": 134,
+      "findings": [],
+      "attempts": 1
     },
     {
       "route": "/education",
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 163,
-      "findings": []
+      "durationMs": 81,
+      "findings": [],
+      "attempts": 1
     },
     {
       "route": "/investor-education",
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 145,
-      "findings": []
+      "durationMs": 91,
+      "findings": [],
+      "attempts": 1
     },
     {
       "route": "/contact",
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 33,
-      "findings": []
+      "durationMs": 92,
+      "findings": [],
+      "attempts": 1
     },
     {
       "route": "/privacy",
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 132,
-      "findings": []
+      "durationMs": 91,
+      "findings": [],
+      "attempts": 1
     },
     {
       "route": "/disclosures",
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 142,
-      "findings": []
+      "durationMs": 112,
+      "findings": [],
+      "attempts": 1
     }
   ],
   "findings": [
     {
-      "severity": "medium",
-      "rule": "dependencies.production-moderate-vulnerabilities",
-      "file": "npm-audit-production.json"
-    },
-    {
-      "severity": "medium",
-      "rule": "dependencies.development-only-vulnerabilities",
-      "packageCount": 2,
-      "packages": [
-        "cross-spawn",
-        "minimatch"
-      ],
-      "note": "Development-tree findings are warnings unless also present in the production audit."
-    },
-    {
       "severity": "high",
       "rule": "live.required-route-unreachable",
       "route": "/",
-      "error": "fetch failed"
-    },
-    {
-      "severity": "high",
-      "rule": "live.required-route-unreachable",
-      "route": "/about",
       "error": "fetch failed"
     }
   ],
