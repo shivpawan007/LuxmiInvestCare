@@ -168,7 +168,9 @@ if (!regulatoryDisclosureRoute) {
       findings,
     };
   } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
+    const cause = error instanceof Error ? error.cause : undefined;
+    const causeCode = cause && typeof cause === "object" && "code" in cause ? cause.code : undefined;
+    const message = `${error instanceof Error ? error.message : String(error)}${causeCode ? ` (${causeCode})` : ""}`;
     return {
       route,
       required,
@@ -190,7 +192,7 @@ if (!regulatoryDisclosureRoute) {
 // slow or dropped response does not fail the audit. A route that fails
 // every attempt still reports its finding, so a genuine outage is not masked.
 async function probeRoute(baseUrl, route, required = false) {
-  const maxAttempts = 3;
+  const maxAttempts = 5;
   let result;
   for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
     result = await probeRouteOnce(baseUrl, route, required);
@@ -198,7 +200,7 @@ async function probeRoute(baseUrl, route, required = false) {
     if (result.ok || !transient || attempt === maxAttempts) {
       return { ...result, attempts: attempt };
     }
-    await new Promise((resolve) => setTimeout(resolve, attempt * 2000));
+    await new Promise((resolve) => setTimeout(resolve, 2000 * 2 ** (attempt - 1)));
   }
   return result;
 }
