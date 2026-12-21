@@ -125,13 +125,14 @@ function findViolations(content, file) {
   return findings;
 }
 
-async function probeRoute(baseUrl, route, required = false) {
+async function probeRouteOnce(baseUrl, route, required = false) {
   const url = new URL(route, baseUrl).toString();
   const started = Date.now();
   try {
     const response = await fetch(url, {
       redirect: "follow",
       headers: { "user-agent": "LuxmiInvestCare-ComplianceAudit/1.1" },
+      signal: AbortSignal.timeout(15000),
     });
  
 
@@ -183,6 +184,23 @@ if (!regulatoryDisclosureRoute) {
       }],
     };
   }
+}
+
+// Retry transient network failures and gateway errors with backoff so one
+// slow or dropped response does not fail the audit. A route that fails
+// every attempt still reports its finding, so a genuine outage is not masked.
+async function probeRoute(baseUrl, route, required = false) {
+  const maxAttempts = 3;
+  let result;
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    result = await probeRouteOnce(baseUrl, route, required);
+    const transient = result.status === null || [502, 503, 504].includes(result.status);
+    if (result.ok || !transient || attempt === maxAttempts) {
+      return { ...result, attempts: attempt };
+    }
+    await new Promise((resolve) => setTimeout(resolve, attempt * 2000));
+  }
+  return result;
 }
 
 const sourceFiles = ROOTS
