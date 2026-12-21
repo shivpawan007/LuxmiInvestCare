@@ -1,0 +1,133 @@
+{
+  "auditVersion": "3.1-manual",
+  "auditType": "weekly-compliance-audit-review",
+  "generatedAt": "2026-12-21T00:26:30Z",
+  "branch": "main",
+  "baseUrl": "https://www.luxmiinvestcare.com",
+  "sourceOfEvidence": "Latest committed automated audit dated 2026-12-20T09:21:56.103Z, reviewed on 2026-12-21; current public regulatory-source searches completed 2026-12-21.",
+  "executionStatus": "PARTIAL_FRESH_EXECUTION_NOT_AVAILABLE",
+  "checks": {
+    "productionDependencyAudit": "LATEST_AUTOMATED_RESULT_REVIEWED_NOT_RERUN_TODAY",
+    "fullDependencyAudit": "LATEST_AUTOMATED_RESULT_REVIEWED_NOT_RERUN_TODAY",
+    "complianceContentScan": "LATEST_AUTOMATED_RESULT_PASS_NOT_RERUN_TODAY",
+    "productionBuild": "NOT_VERIFIED_IN_LATEST_REPORT",
+    "liveRouteProbe": "LATEST_AUTOMATED_RESULT_PARTIAL_FAILURE",
+    "regulatorySourceReview": "CURRENT_PUBLIC_SOURCES_RESEARCHED"
+  },
+  "productionDependencyAudit": {
+    "counts": {
+      "critical": 0,
+      "high": 0,
+      "moderate": 1,
+      "low": 0,
+      "total": 1
+    },
+    "highOrCriticalProductionVulnerabilities": 0,
+    "status": "WARN",
+    "note": "Latest committed report records one moderate production dependency vulnerability. The package-level production npm audit JSON is not committed, so the affected package and advisory cannot be verified from repository content."
+  },
+  "fullDependencyAudit": {
+    "counts": {
+      "critical": 1,
+      "high": 0,
+      "moderate": 1,
+      "low": 1,
+      "total": 3
+    },
+    "developmentOnlyPackages": [
+      {
+        "name": "cross-spawn",
+        "severity": "critical",
+        "range": "7.0.0 - 7.1.0",
+        "fixAvailable": true
+      },
+      {
+        "name": "minimatch",
+        "severity": "low",
+        "range": "11.0.6 - 11.0.9",
+        "fixAvailable": true
+      }
+    ],
+    "developmentOnlyPackageCount": 2,
+    "note": "Critical cross-spawn and low minimatch findings are classified as development-only in the latest automated report. The single moderate finding is in the production audit."
+  },
+  "complianceContent": {
+    "sourceFilesChecked": 115,
+    "forbiddenPromotionalLanguage": true,
+    "mfdIdentity": true,
+    "arn365140": true,
+    "mfdTagline": true,
+    "distributionRemunerationDisclosure": true,
+    "standardRiskWarning": true,
+    "status": "PASS_IN_LATEST_AUTOMATED_REPORT"
+  },
+  "productionBuild": {
+    "status": "NOT_VERIFIED",
+    "note": "The latest committed latest.json does not provide a fresh production build result. Do not infer a pass."
+  },
+  "liveRouteProbe": {
+    "status": "FAIL",
+    "passed": 11,
+    "failed": 2,
+    "failures": [
+      {
+        "route": "/",
+        "status": null,
+        "error": "fetch failed"
+      },
+      {
+        "route": "/about",
+        "status": null,
+        "error": "fetch failed"
+      }
+    ],
+    "passedRoutes": [
+      "/services",
+      "/calculators",
+      "/calculators/sip",
+      "/calculators/lumpsum",
+      "/calculators/swp",
+      "/calculators/step-up-sip",
+      "/education",
+      "/investor-education",
+      "/contact",
+      "/privacy",
+      "/disclosures"
+    ],
+    "note": "The two failures are fetch/network failures, not confirmed HTTP error statuses. Retry required."
+  },
+  "regulatoryReview": {
+    "previousAutomatedWatch": "REVIEW_REQUIRED",
+    "checkedSources": 6,
+    "fetchFailures": 0,
+    "changedSources": [
+      "sebi-regulations",
+      "sebi-mf-master-circulars"
+    ],
+    "currentPublicFindings": [
+      {
+        "authority": "SEBI",
+        "date": "2026-10-10",
+        "item": "SEBI (Mutual Funds) Regulations, 2026 last amended 10 October 2026"
+      },
+      {
+        "authority": "SEBI",
+        "date": "2026-03-20",
+        "item": "Master Circular for Mutual Funds"
+      },
+      {
+        "authority": "AMFI",
+        "date": "2026-07-28",
+        "item": "CIR/ARN-33/2026-27 regarding MFD registration for distribution of mutual fund products and SIF under a single NISM-V D examination"
+      }
+    ],
+    "status": "HUMAN_REVIEW_REQUIRED"
+  },
+  "overallStatus": "FAIL",
+  "limitations": [
+    "No GitHub workflow-dispatch action is available in the connected GitHub tools for starting a new workflow run.",
+    "The scheduled workflow has not yet reached its configured 03:17 UTC execution time at the time of this review.",
+    "A fresh npm install/audit, compliance scan, production build and direct live route probe were not executed in this run.",
+    "Package-level production npm audit JSON was not available as a committed repository file."
+  ]
+}
