@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-21T13:05:09.449Z",
+  "generatedAt": "2026-12-22T10:10:46.519Z",
   "purpose": "Detect changes in official SEBI/AMFI sources so MFD website rules can be reviewed before publication.",
   "automaticPolicy": "A source change triggers review; the workflow must not silently rewrite compliance content or make legal interpretations.",
   "sources": [
@@ -14,7 +14,7 @@
         "new circular date",
         "new MFD guidance"
       ],
-      "checkedAt": "2026-12-21T13:04:57.436Z",
+      "checkedAt": "2026-12-22T10:10:34.634Z",
       "finalUrl": "https://www.amfiindia.com/distributor/amfi-circulars",
       "status": 200,
       "ok": true,
@@ -32,7 +32,7 @@
         "code of conduct changes",
         "advertising and sales literature changes"
       ],
-      "checkedAt": "2026-12-21T13:05:01.971Z",
+      "checkedAt": "2026-12-22T10:10:39.397Z",
       "finalUrl": "https://www.amfiindia.com/uploads/AMFI_Master_Cicular_for_MF_Ds_3c7f5ee44f.pdf",
       "status": 200,
       "ok": true,
@@ -49,7 +49,7 @@
         "code of conduct changes",
         "MFD obligations"
       ],
-      "checkedAt": "2026-12-21T13:05:03.169Z",
+      "checkedAt": "2026-12-22T10:10:40.782Z",
       "finalUrl": "https://www.amfiindia.com/distributor/mutual-funds-introduction?zoneName=CodeOfConduct",
       "status": 200,
       "ok": true,
@@ -69,7 +69,7 @@
         "scheme-specific recommendations",
         "advertising and social media requirements"
       ],
-      "checkedAt": "2026-12-21T13:05:04.740Z",
+      "checkedAt": "2026-12-22T10:10:42.296Z",
       "finalUrl": "https://www.amfiindia.com/Themes/Theme1/downloads/FAQsonRoleofMFDsAdvts.pdf",
       "status": 200,
       "ok": true,
@@ -86,13 +86,13 @@
         "Mutual Funds Regulations amendments",
         "new applicable regulations"
       ],
-      "checkedAt": "2026-12-21T13:05:07.750Z",
+      "checkedAt": "2026-12-22T10:10:45.340Z",
       "finalUrl": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=6&smid=0&ssid=3",
       "status": 200,
       "ok": true,
       "contentType": "text/html;charset=UTF-8",
-      "bytes": 43590,
-      "sha256": "189f4b44f35c5a8142e9c7868f772f72b97501557f96092d610f597e28ba3cb2"
+      "bytes": 48373,
+      "sha256": "1afb4eca0ee058b1b2e81a943267258f78e25e225a59a47cec3256f2ad537693"
     },
     {
       "id": "sebi-mf-master-circulars",
@@ -103,13 +103,13 @@
         "new or amended Mutual Fund master circular",
         "applicable distributor guidance"
       ],
-      "checkedAt": "2026-12-21T13:05:09.449Z",
+      "checkedAt": "2026-12-22T10:10:46.519Z",
       "finalUrl": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=1&ssid=6",
       "status": 200,
       "ok": true,
       "contentType": "text/html;charset=UTF-8",
-      "bytes": 40899,
-      "sha256": "f681f06ec45fa41dbbed2cd24a0247349b0b62744731cf59b100136f99e7924f"
+      "bytes": 45682,
+      "sha256": "f5fe18bc67b98d5d4a97945d83efebf467e4e244682fdcb40d03ba74bf1fb1b5"
     }
   ],
   "changes": [
@@ -117,19 +117,19 @@
       "id": "sebi-regulations",
       "authority": "SEBI",
       "url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=6&smid=0&ssid=3",
-      "previousSha256": "acbf3212d28a2a30cb9d2f28ba3711be3bf6e9840bce28feb7ff3bcf1ed3fe24",
-      "currentSha256": "189f4b44f35c5a8142e9c7868f772f72b97501557f96092d610f597e28ba3cb2",
-      "previousCheckedAt": "2026-12-21T12:51:14.904Z",
-      "currentCheckedAt": "2026-12-21T13:05:07.750Z"
+      "previousSha256": "189f4b44f35c5a8142e9c7868f772f72b97501557f96092d610f597e28ba3cb2",
+      "currentSha256": "1afb4eca0ee058b1b2e81a943267258f78e25e225a59a47cec3256f2ad537693",
+      "previousCheckedAt": "2026-12-21T13:05:07.750Z",
+      "currentCheckedAt": "2026-12-22T10:10:45.340Z"
     },
     {
       "id": "sebi-mf-master-circulars",
       "authority": "SEBI",
       "url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=1&ssid=6",
-      "previousSha256": "73d88be0761615feeb58604c5bb9d2bfc3c45082f076e77538b262b154628f78",
-      "currentSha256": "f681f06ec45fa41dbbed2cd24a0247349b0b62744731cf59b100136f99e7924f",
-      "previousCheckedAt": "2026-12-21T12:51:16.552Z",
-      "currentCheckedAt": "2026-12-21T13:05:09.449Z"
+      "previousSha256": "f681f06ec45fa41dbbed2cd24a0247349b0b62744731cf59b100136f99e7924f",
+      "currentSha256": "f5fe18bc67b98d5d4a97945d83efebf467e4e244682fdcb40d03ba74bf1fb1b5",
+      "previousCheckedAt": "2026-12-21T13:05:09.449Z",
+      "currentCheckedAt": "2026-12-22T10:10:46.519Z"
     }
   ],
   "failures": [],
