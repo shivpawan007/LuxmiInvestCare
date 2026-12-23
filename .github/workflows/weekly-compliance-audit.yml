@@ -94,6 +94,89 @@ jobs:
           retention-days: 90
           overwrite: true
 
+      - name: Create or update consolidated admin alert issue
+        if: always() && (steps.regulatory.outcome == 'failure' || steps.audit.outcome == 'failure' || steps.build.outcome == 'failure' || steps.scan.outcome == 'failure')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="Luxmi InvestCare automated audit requires administrator review"
+          BODY_FILE="$(mktemp)"
+          {
+            echo "## Automated audit alert"
+            echo ""
+            echo "- Repository: ${GITHUB_REPOSITORY}"
+            echo "- Branch: ${GITHUB_REF_NAME}"
+            echo "- Commit: ${GITHUB_SHA}"
+            echo "- Workflow run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            echo "- Regulatory watch: ${{ steps.regulatory.outcome }}"
+            echo "- Content scan: ${{ steps.scan.outcome }}"
+            echo "- Production build: ${{ steps.build.outcome }}"
+            echo "- Live route/dependency audit: ${{ steps.audit.outcome }}"
+            echo ""
+            echo "Review the uploaded `luxmi-weekly-compliance-audit` artifact and the audit report before changing customer-facing content or regulatory disclosures."
+            echo "Regulatory source changes require human review. Do not automatically publish a legal interpretation."
+          } > "$BODY_FILE"
+          EXISTING=$(gh issue list --state open --search "in:title $TITLE" --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh issue edit "$EXISTING" --body-file "$BODY_FILE"
+            echo "Updated existing admin alert issue #$EXISTING"
+          else
+            gh issue create --title "$TITLE" --body-file "$BODY_FILE"
+          fi
+
+      - name: Email administrators about critical audit findings
+        if: always() && (steps.regulatory.outcome == 'failure' || steps.audit.outcome == 'failure' || steps.build.outcome == 'failure' || steps.scan.outcome == 'failure')
+        env:
+          SMTP_SERVER: ${{ secrets.SMTP_SERVER }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SMTP_FROM: ${{ secrets.SMTP_FROM }}
+          COMPLIANCE_ALERT_EMAILS: ${{ secrets.COMPLIANCE_ALERT_EMAILS }}
+        run: |
+          if [ -z "$SMTP_SERVER" ] || [ -z "$SMTP_USERNAME" ] || [ -z "$SMTP_PASSWORD" ] || [ -z "$SMTP_FROM" ] || [ -z "$COMPLIANCE_ALERT_EMAILS" ]; then
+            echo "::warning::Administrator email not sent: configure SMTP_SERVER, SMTP_PORT, SMTP_USERNAME, SMTP_PASSWORD, SMTP_FROM and COMPLIANCE_ALERT_EMAILS repository secrets."
+            exit 0
+          fi
+          npm install --no-save nodemailer
+          node --input-type=module <<'NODE'
+          import nodemailer from "nodemailer";
+          const transport = nodemailer.createTransport({
+            host: process.env.SMTP_SERVER,
+            port: Number(process.env.SMTP_PORT || 587),
+            secure: Number(process.env.SMTP_PORT || 587) === 465,
+            auth: { user: process.env.SMTP_USERNAME, pass: process.env.SMTP_PASSWORD },
+          });
+          const to = process.env.COMPLIANCE_ALERT_EMAILS.split(",").map(x => x.trim()).filter(Boolean);
+          const runUrl = `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
+          await transport.sendMail({
+            from: process.env.SMTP_FROM,
+            to,
+            subject: "[Luxmi InvestCare] Urgent: automated compliance/security audit requires review",
+            text: [
+              "An automated Luxmi InvestCare audit detected a critical/high failure or regulatory source change.",
+              `Branch: ${process.env.GITHUB_REF_NAME}`,
+              `Commit: ${process.env.GITHUB_SHA}`,
+              `Workflow: ${runUrl}`,
+              "Review the audit artifact and GitHub issue. Do not publish regulatory or customer-facing changes without human approval.",
+            ].join("\\n"),
+          });
+          console.log(`Administrator alert email sent to ${to.length} configured recipient(s).`);
+          NODE
+
+      - name: Publish audit notification summary
+        if: always()
+        run: |
+          {
+            echo "## Luxmi InvestCare audit notification"
+            echo "- Regulatory watch: ${{ steps.regulatory.outcome }}"
+            echo "- Compliance scan: ${{ steps.scan.outcome }}"
+            echo "- Production build: ${{ steps.build.outcome }}"
+            echo "- Live route/dependency audit: ${{ steps.audit.outcome }}"
+            echo "- Administrator email: attempted only when SMTP secrets are configured and a critical failure is detected."
+            echo "- Regulatory interpretation: always requires human review."
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Commit latest audit report
         if: always()
         run: |
