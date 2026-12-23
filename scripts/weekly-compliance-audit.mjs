@@ -133,22 +133,22 @@ async function probeRoute(baseUrl, route, required = false) {
       redirect: "follow",
       headers: { "user-agent": "LuxmiInvestCare-ComplianceAudit/1.1" },
     });
- 
 
-const html = await response.text();
-const findings = [];
 
-const regulatoryDisclosureRoute =
-  route === "/disclosures" ||
-  route === "/privacy";
+    const html = await response.text();
+    const findings = [];
 
-if (!regulatoryDisclosureRoute) {
-  for (const rule of FORBIDDEN_PATTERNS) {
-    if (rule.pattern.test(html)) {
-      findings.push({ severity: "high", rule: rule.id, route });
+    const regulatoryDisclosureRoute =
+      route === "/disclosures" ||
+      route === "/privacy";
+
+    if (!regulatoryDisclosureRoute) {
+      for (const rule of FORBIDDEN_PATTERNS) {
+        if (rule.pattern.test(html)) {
+          findings.push({ severity: "high", rule: rule.id, route });
+        }
+      }
     }
-  }
-}
     if (!response.ok) {
       findings.push({
         severity: required ? "high" : "medium",
@@ -194,7 +194,7 @@ const contents = new Map();
 
 for (const file of sourceFiles) {
   const content = fs.readFileSync(file, "utf8");
-  contents.set(file, content);
+  contents.set(relative(file), content);
   allFindings.push(...findViolations(content, relative(file)));
 }
 
