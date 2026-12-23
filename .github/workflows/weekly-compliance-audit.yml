@@ -115,7 +115,7 @@ jobs:
             echo "- Production build: ${{ steps.build.outcome }}"
             echo "- Live route/dependency audit: ${{ steps.audit.outcome }}"
             echo ""
-            echo "Review the uploaded `luxmi-weekly-compliance-audit` artifact and the audit report before changing customer-facing content or regulatory disclosures."
+            echo "Review the uploaded audit artifact and audit report before changing customer-facing content or regulatory disclosures."
             echo "Regulatory source changes require human review. Do not automatically publish a legal interpretation."
           } > "$BODY_FILE"
           EXISTING=$(gh issue list --state open --search "in:title $TITLE" --json number --jq '.[0].number // empty')
@@ -140,7 +140,7 @@ jobs:
             echo "::warning::Administrator email not sent: configure SMTP_SERVER, SMTP_PORT, SMTP_USERNAME, SMTP_PASSWORD, SMTP_FROM and COMPLIANCE_ALERT_EMAILS repository secrets."
             exit 0
           fi
-          npm install --no-save nodemailer
+          npm install --no-save --package-lock=false nodemailer
           node --input-type=module <<'NODE'
           import nodemailer from "nodemailer";
           const transport = nodemailer.createTransport({
@@ -161,7 +161,7 @@ jobs:
               `Commit: ${process.env.GITHUB_SHA}`,
               `Workflow: ${runUrl}`,
               "Review the audit artifact and GitHub issue. Do not publish regulatory or customer-facing changes without human approval.",
-            ].join("\\n"),
+            ].join("\n"),
           });
           console.log(`Administrator alert email sent to ${to.length} configured recipient(s).`);
           NODE
