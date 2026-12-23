@@ -1,8 +1,8 @@
 {
   "auditVersion": "3.0",
   "auditType": "weekly-random-compliance",
-  "generatedAt": "2026-12-21T04:30:22.133Z",
-  "commit": "8217579fbd2bed99615fdef66bab8c38a06826ea",
+  "generatedAt": "2026-12-23T16:57:57.747Z",
+  "commit": "12bfc939215b2f6f463979412aaa97f370fecfb1",
   "branch": "release/final-hardening-2026-12-21",
   "baseUrl": "https://www.luxmiinvestcare.com",
   "sourceFilesChecked": 115,
@@ -24,21 +24,21 @@
   ],
   "randomSample": {
     "sourceFiles": [
-      "app/api/auth/me/route.ts",
-      "components/calculators/SIPPieChart.tsx",
-      "components/ui/navigation-menu.tsx",
+      "app/calculators/SIPChart.tsx",
+      "components/ui/sheet.tsx",
       "app/about/page.tsx",
-      "app/api/admin/leads/[id]/activities/route.ts",
-      "lib/utils.ts",
-      "components/ui/accordion.tsx",
-      "app/privacy/page.tsx"
+      "components/common/SecondaryButton.tsx",
+      "app/api/admin/leads/[id]/route.ts",
+      "app/education/page.tsx",
+      "components/home/WhyChoose.tsx",
+      "app/admin/leads/[id]/page.tsx"
     ],
     "routes": [
-      "/about",
-      "/investor-education",
-      "/disclosures",
+      "/calculators/lumpsum",
       "/contact",
-      "/privacy"
+      "/calculators/sip",
+      "/investor-education",
+      "/services"
     ]
   },
   "checks": {
@@ -49,27 +49,27 @@
     "distributionRemunerationDisclosure": true,
     "standardRiskWarning": true,
     "liveRouteProbe": true,
-    "dependencyAudit": null
+    "dependencyAudit": false
   },
   "dependencyAudit": {
     "counts": {
       "info": 0,
       "low": 0,
       "moderate": 1,
-      "high": 0,
+      "high": 2,
       "critical": 0,
-      "total": 1
+      "total": 3
     },
-    "total": 1
+    "total": 3
   },
   "fullDependencyAudit": {
     "counts": {
       "info": 0,
       "low": 1,
       "moderate": 1,
-      "high": 0,
+      "high": 2,
       "critical": 1,
-      "total": 3
+      "total": 5
     },
     "developmentOnlyPackages": [
       {
@@ -93,7 +93,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 9272,
+      "durationMs": 874,
       "findings": []
     },
     {
@@ -101,7 +101,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 293,
+      "durationMs": 65,
       "findings": []
     },
     {
@@ -109,7 +109,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 137,
+      "durationMs": 57,
       "findings": []
     },
     {
@@ -117,7 +117,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 264,
+      "durationMs": 81,
       "findings": []
     },
     {
@@ -125,7 +125,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 272,
+      "durationMs": 82,
       "findings": []
     },
     {
@@ -133,7 +133,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 150,
+      "durationMs": 94,
       "findings": []
     },
     {
@@ -141,7 +141,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 147,
+      "durationMs": 79,
       "findings": []
     },
     {
@@ -149,7 +149,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 126,
+      "durationMs": 55,
       "findings": []
     },
     {
@@ -157,7 +157,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 299,
+      "durationMs": 54,
       "findings": []
     },
     {
@@ -165,7 +165,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 119,
+      "durationMs": 60,
       "findings": []
     },
     {
@@ -173,7 +173,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 192,
+      "durationMs": 70,
       "findings": []
     },
     {
@@ -181,7 +181,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 136,
+      "durationMs": 76,
       "findings": []
     },
     {
@@ -189,14 +189,14 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 140,
+      "durationMs": 67,
       "findings": []
     }
   ],
   "findings": [
     {
-      "severity": "medium",
-      "rule": "dependencies.production-moderate-vulnerabilities",
+      "severity": "critical",
+      "rule": "dependencies.production-high-or-critical-vulnerabilities",
       "file": "npm-audit-production.json"
     },
     {
@@ -210,5 +210,5 @@
       "note": "Development-tree findings are warnings unless also present in the production audit."
     }
   ],
-  "status": "WARN"
+  "status": "FAIL"
 }
