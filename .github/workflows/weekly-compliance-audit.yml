@@ -59,6 +59,7 @@ jobs:
               --body "The automated Luxmi InvestCare MFD compliance watch detected a change or outage in an official SEBI/AMFI regulatory source. Review compliance/audit/regulatory-watch.json, compare the change against the current MFD Code of Conduct and applicable SEBI Mutual Fund requirements, update the website rules/content if required, and close this issue only after compliance scan, build, and production route audit pass."
           fi
       - name: Run compliance scan
+        id: scan
         run: npm run compliance:scan
 
       - name: Run dependency security audit
@@ -69,6 +70,7 @@ jobs:
           npm audit --json > compliance/audit/npm-audit-full.json || true
 
       - name: Run production build
+        id: build
         run: npm run build
 
       - name: Run weekly random audit
