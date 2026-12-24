@@ -20,7 +20,7 @@ export default function PrivacyPolicyPage() {
                         This notice explains how Luxmi InvestCare handles information
                         submitted through this website.
                     </p>
-                    <p className="mt-3 text-sm text-green-200">Last updated: 6 October 2026</p>
+                    <p className="mt-3 text-sm text-green-200">Last updated: 24 December 2026</p>
                 </div>
             </section>
 
@@ -77,7 +77,7 @@ export default function PrivacyPolicyPage() {
                             <p className="mt-3 leading-7">
                                 Where this website asks for consent to process personal data,
                                 consent is requested through a clear affirmative action. You may
-                                contact us at info@luxmiinvestcare.com to ask about your submitted
+                                contact us at contact@luxmiinvestcare.com to ask about your submitted
                                 information or to withdraw consent for processing that depends
                                 on consent, subject to applicable legal and record-keeping
                                 requirements.
@@ -99,13 +99,13 @@ export default function PrivacyPolicyPage() {
                         <section>
                             <h2 className="text-2xl font-bold text-slate-900">7. Your questions and complaints</h2>
                             <p className="mt-3 leading-7">
-                                For privacy questions or requests concerning information submitted
-                                through this website, contact:
+                                For privacy questions, requests concerning information submitted
+                                through this website, or grievances and escalations, contact:
                             </p>
                             <p className="mt-3 leading-7">
                                 <strong>Luxmi InvestCare</strong><br />
-                                Email: info@luxmiinvestcare.com<br />
-                                Phone: +91 9650060044
+                                Email: <a className="font-semibold text-green-700 underline" href="mailto:contact@luxmiinvestcare.com">contact@luxmiinvestcare.com</a><br />
+                                Phone: <a className="font-semibold text-green-700 underline" href="tel:+919953792864">+91 99537 92864</a>
                             </p>
                         </section>
 
