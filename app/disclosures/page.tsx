@@ -24,7 +24,7 @@ export default function DisclosuresPage() {
                         investor grievance process.
                     </p>
                     <p className="mt-3 text-sm text-green-200">
-                        Last updated: 20 October 2026
+                        Last updated: 24 December 2026
                     </p>
                 </div>
             </section>
@@ -110,13 +110,20 @@ export default function DisclosuresPage() {
                         <section>
                             <h2 className="text-2xl font-bold text-slate-900">Investor grievance redressal</h2>
                             <p className="mt-3 leading-7">
-                                To raise a complaint about Luxmi InvestCare’s services, first
-                                contact Customer Support on WhatsApp at{" "}
-                                <a className="font-semibold text-green-700 underline" href="https://wa.me/919650060044">+91 96500 60044</a>.
-                                If it is not resolved, escalate by email to{" "}
-                                <a className="font-semibold text-green-700 underline" href="mailto:luxmishiv1307@gmail.com">luxmishiv1307@gmail.com</a>
-                                {" "}or call{" "}
-                                <a className="font-semibold text-green-700 underline" href="tel:+919953792864">+91 99537 92864</a>.
+                                For grievances or escalation concerning Luxmi InvestCare&apos;s services,
+                                investors may email{" "}
+                                <a className="font-semibold text-green-700 underline" href="mailto:contact@luxmiinvestcare.com">
+                                    contact@luxmiinvestcare.com
+                                </a>{" "}
+                                or call{" "}
+                                <a className="font-semibold text-green-700 underline" href="tel:+919953792864">
+                                    +91 99537 92864
+                                </a>.
+                                For general customer support, investors may also contact the
+                                customer-support WhatsApp number at{" "}
+                                <a className="font-semibold text-green-700 underline" href="https://wa.me/919650060044">
+                                    +91 96500 60044
+                                </a>.
                             </p>
                             <p className="mt-3 leading-7">
                                 For a complaint relating to mutual fund distribution activity that
