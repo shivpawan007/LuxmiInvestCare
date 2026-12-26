@@ -1,3 +1,4 @@
+// Production deployment trigger: apply updated production environment configuration.
 import type { Metadata } from "next";
 import "./globals.css";
 import { Geist } from "next/font/google";
