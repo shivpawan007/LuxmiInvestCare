@@ -1,8 +1,8 @@
 {
   "auditVersion": "3.0",
   "auditType": "weekly-random-compliance",
-  "generatedAt": "2026-12-25T10:30:02.869Z",
-  "commit": "a6838410646a7498ee59fdbacf5d0bff360b3978",
+  "generatedAt": "2026-12-26T04:01:55.199Z",
+  "commit": "f97557aa90030ef7fc096ef61607512ff0ecbd93",
   "branch": "main",
   "baseUrl": "https://www.luxmiinvestcare.com",
   "sourceFilesChecked": 115,
@@ -24,21 +24,21 @@
   ],
   "randomSample": {
     "sourceFiles": [
-      "app/services/page.tsx",
-      "components/layout/Header.tsx",
-      "app/api/auth/login/route.ts",
-      "components/calculators/LumpsumBreakdown.tsx",
-      "components/home/About.tsx",
-      "app/privacy/page.tsx",
-      "components/common/ScrollToTop.tsx",
-      "components/home/FAQ.tsx"
+      "app/calculators/SIPChart.tsx",
+      "components/home/FAQ.tsx",
+      "app/api/admin/leads/[id]/route.ts",
+      "app/layout.tsx",
+      "components/ui/badge.tsx",
+      "components/calculators/CalculatorShare.tsx",
+      "components/calculators/SIPDisclaimer.tsx",
+      "app/investor-education/page.tsx"
     ],
     "routes": [
+      "/contact",
+      "/calculators/swp",
+      "/services",
       "/disclosures",
-      "/",
-      "/calculators/lumpsum",
-      "/about",
-      "/services"
+      "/calculators"
     ]
   },
   "checks": {
@@ -80,7 +80,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 981,
+      "durationMs": 968,
       "findings": [],
       "attempts": 1
     },
@@ -89,7 +89,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 144,
+      "durationMs": 81,
       "findings": [],
       "attempts": 1
     },
@@ -98,7 +98,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 141,
+      "durationMs": 124,
       "findings": [],
       "attempts": 1
     },
@@ -107,7 +107,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 104,
+      "durationMs": 76,
       "findings": [],
       "attempts": 1
     },
@@ -116,7 +116,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 102,
+      "durationMs": 51,
       "findings": [],
       "attempts": 1
     },
@@ -125,7 +125,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 90,
+      "durationMs": 48,
       "findings": [],
       "attempts": 1
     },
@@ -134,7 +134,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 69,
+      "durationMs": 81,
       "findings": [],
       "attempts": 1
     },
@@ -143,7 +143,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 70,
+      "durationMs": 45,
       "findings": [],
       "attempts": 1
     },
@@ -152,7 +152,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 52,
+      "durationMs": 68,
       "findings": [],
       "attempts": 1
     },
@@ -161,7 +161,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 58,
+      "durationMs": 57,
       "findings": [],
       "attempts": 1
     },
@@ -170,7 +170,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 55,
+      "durationMs": 72,
       "findings": [],
       "attempts": 1
     },
@@ -179,7 +179,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 71,
+      "durationMs": 72,
       "findings": [],
       "attempts": 1
     },
@@ -188,7 +188,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 72,
+      "durationMs": 44,
       "findings": [],
       "attempts": 1
     }
