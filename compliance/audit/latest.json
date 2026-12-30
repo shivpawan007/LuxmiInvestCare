@@ -1,8 +1,8 @@
 {
   "auditVersion": "3.0",
   "auditType": "weekly-random-compliance",
-  "generatedAt": "2026-12-29T10:56:59.140Z",
-  "commit": "c6885024c47c1274f345dac212cc4a479e60bc9d",
+  "generatedAt": "2026-12-30T10:43:44.014Z",
+  "commit": "a6a7a6fb06158e8aa4a47bcf8d8428464a4ffebb",
   "branch": "main",
   "baseUrl": "https://www.luxmiinvestcare.com",
   "sourceFilesChecked": 115,
@@ -24,21 +24,21 @@
   ],
   "randomSample": {
     "sourceFiles": [
-      "components/calculators/SIPSummaryCard.tsx",
-      "lib/sip.ts",
-      "app/metadata.ts",
-      "components/calculators/sharing/ReportShareDialog.tsx",
-      "app/admin/layout.tsx",
-      "components/home/InvestorEducationApproach.tsx",
-      "components/calculators/SIPChart.tsx",
-      "app/admin/dashboard/page.tsx"
+      "components/common/ScrollToTop.tsx",
+      "app/disclosures/page.tsx",
+      "app/api/admin/users/[id]/route.ts",
+      "components/calculators/CalculatorInput.tsx",
+      "components/ui/card.tsx",
+      "app/api/auth/login/route.ts",
+      "components/calculators/DownloadReport.tsx",
+      "components/calculators/page.tsx"
     ],
     "routes": [
-      "/contact",
-      "/privacy",
-      "/about",
       "/calculators/swp",
-      "/calculators/step-up-sip"
+      "/contact",
+      "/calculators/step-up-sip",
+      "/privacy",
+      "/"
     ]
   },
   "checks": {
@@ -66,13 +66,20 @@
     "counts": {
       "info": 0,
       "low": 0,
-      "moderate": 0,
+      "moderate": 1,
       "high": 0,
       "critical": 0,
-      "total": 0
+      "total": 1
     },
-    "developmentOnlyPackages": [],
-    "developmentOnlyPackageCount": 0
+    "developmentOnlyPackages": [
+      {
+        "name": "minimatch",
+        "severity": "moderate",
+        "range": "11.0.0 - 11.0.24",
+        "fixAvailable": true
+      }
+    ],
+    "developmentOnlyPackageCount": 1
   },
   "routeResults": [
     {
@@ -80,7 +87,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 2334,
+      "durationMs": 932,
       "findings": [],
       "attempts": 1
     },
@@ -89,7 +96,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 72,
+      "durationMs": 104,
       "findings": [],
       "attempts": 1
     },
@@ -98,7 +105,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 53,
+      "durationMs": 83,
       "findings": [],
       "attempts": 1
     },
@@ -107,7 +114,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 59,
+      "durationMs": 56,
       "findings": [],
       "attempts": 1
     },
@@ -116,7 +123,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 57,
+      "durationMs": 67,
       "findings": [],
       "attempts": 1
     },
@@ -125,7 +132,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 58,
+      "durationMs": 82,
       "findings": [],
       "attempts": 1
     },
@@ -134,7 +141,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 59,
+      "durationMs": 60,
       "findings": [],
       "attempts": 1
     },
@@ -143,7 +150,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 79,
+      "durationMs": 24,
       "findings": [],
       "attempts": 1
     },
@@ -152,7 +159,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 80,
+      "durationMs": 59,
       "findings": [],
       "attempts": 1
     },
@@ -161,7 +168,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 66,
+      "durationMs": 105,
       "findings": [],
       "attempts": 1
     },
@@ -170,7 +177,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 149,
+      "durationMs": 74,
       "findings": [],
       "attempts": 1
     },
@@ -179,7 +186,7 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 46,
+      "durationMs": 60,
       "findings": [],
       "attempts": 1
     },
@@ -188,11 +195,21 @@
       "required": true,
       "status": 200,
       "ok": true,
-      "durationMs": 76,
+      "durationMs": 46,
       "findings": [],
       "attempts": 1
     }
   ],
-  "findings": [],
-  "status": "PASS"
+  "findings": [
+    {
+      "severity": "medium",
+      "rule": "dependencies.development-only-vulnerabilities",
+      "packageCount": 1,
+      "packages": [
+        "minimatch"
+      ],
+      "note": "Development-tree findings are warnings unless also present in the production audit."
+    }
+  ],
+  "status": "WARN"
 }
