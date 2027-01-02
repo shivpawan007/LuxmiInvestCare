@@ -143,6 +143,7 @@ export default function RootLayout({
   return (
     <html lang="en-IN">
       <head>
+        <meta name="business-profile-verification" content="7SDAnC7g0-8X0Mb4ThnuntQ78L_qXy2RBIwotAsszCY" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
